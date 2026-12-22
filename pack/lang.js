@@ -23,7 +23,7 @@ const UI={
 Object.assign(LANG,{
   code:'ar',bcp:'ar-SA',voiceRe:/^ar/i,name:'Arabic',greeting:'مَرْحَبًا! كَيْفَ حَالُكَ اليَوْم؟',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:4,
+  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:5,
     index:{description:'Learn Modern Standard Arabic from A1 to C2, with explanations in English and German: lessons, conversation, review cards and pronunciation.',tag:'تَكَلَّمِ العَرَبِيَّة',writePlaceholder:'اكتب هنا بالعربية …',graphPlaceholder:'كتاب، ذهب، جميل …',wordPlaceholder:'مَوْعِد',themeColor:'#0f766e'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['صَحِيح','خَطَأ'],
@@ -108,6 +108,7 @@ LANG.CONFUSE=[['ب','ت','ث','ن'],['ج','ح','خ'],['د','ذ','ض'],['ر','ز'
 LANG.ABBR=[['باب','door‖Tür'],['بيت','house‖Haus'],['قلم','pen‖Stift'],['نور','light‖Licht'],['شمس','sun‖Sonne'],['خبز','bread‖Brot'],['ملح','salt‖Salz'],['درس','lesson‖Lektion'],['ولد','boy‖Junge'],['سوق','market‖Markt'],['صديق','friend‖Freund'],['طعام','food‖Essen']].map(([w,m])=>[w,T(m),T(m)]);
 LANG.SURNAMES=['سمير','كريم','ليلى','سلمى','يوسف','طارق','نور','خالد','هدى','مريم','جميل','زينب','حسن','فاطمة','منصور'];
 /* signs and letter groups: what is written, sound, clip code, what the voice says, IPA, wrong choices, words (Arabic|meaning) */
+LANG.COMBO_GAP=500; // sound · half a second · sound · half a second · word
 LANG.COMBO_ROWS=[
 ['بَ','ba','fatha','بَ','ba','بِ بُ بُو','بَيْت|house‖Haus,بَحْر|sea‖Meer,بَقَرَة|cow‖Kuh,بَلَد|country‖Land'],
 ['بِ','bi','kasra','بِ','bi','بَ بُ بُو','بِنْت|girl‖Mädchen,بِلَاد|country‖Land,بِطَاقَة|card‖Karte,بِدَايَة|beginning‖Anfang'],
@@ -115,14 +116,14 @@ LANG.COMBO_ROWS=[
 ['بَا','baa','long-a','بَا','baː','بُو بِي بِ','بَاب|door‖Tür,بَارِد|cold‖kalt,بَاص|bus‖Bus,صَبَاح|morning‖Morgen'],
 ['بُو','buu','long-u','بُو','buː','بَا بِي بَ','بُومَة|owl‖Eule,أَبُو|father of‖Vater von,حُبُوب|grains, pills‖Körner, Tabletten,بُوق|horn‖Horn'],
 ['بِي','bii','long-i','بِي','biː','بَا بُو بَ','كَبِير|big‖groß,طَبِيب|doctor‖Arzt,حَبِيب|darling‖Liebling,حَلِيبِي|my milk‖meine Milch'],
-['نْ','n','sukun','اِنْ','n','نَ نُ نِ','بِنْت|girl‖Mädchen,عِنْدِي|I have‖ich habe,أَنْتَ|you (m.)‖du (m.),مِنْ|from‖aus, von'],
-['رَّ','rra','shadda','رَّ','rra','رَ رِ رُ','مَرَّة|once‖einmal,جَرَّة|jar‖Krug,حَرَّان|hot (person)‖(mir ist) heiß,قَرَّرَ|he decided‖er entschied'],
-['ًا','an','tanwin','اً','an','ِي ُو َة','شُكْرًا|thank you‖danke,مَرْحَبًا|hello‖hallo,غَدًا|tomorrow‖morgen,أَيْضًا|also‖auch'],
-['َة','a','marbuta','ـَة','a','ًا ِي ُو','مَدْرَسَة|school‖Schule,قَهْوَة|coffee‖Kaffee,صُورَة|picture‖Bild,سَاعَة|clock, hour‖Uhr, Stunde'],
-['َى','aa','maqsura','ـَى','aː','َة ِي ُو','عَلَى|on‖auf,إِلَى|to‖zu, nach,مَتَى|when?‖wann?,مُسْتَشْفَى|hospital‖Krankenhaus'],
+['نْ','n','sukun','إِنْ','ʔin','نَ نُ نِ','بِنْت|girl‖Mädchen,عِنْدِي|I have‖ich habe,أَنْتَ|you (m.)‖du (m.),مِنْ|from‖aus, von'],
+['رَّ','rra','shadda','أَرَّ','arra','رَ رِ رُ','مَرَّة|once‖einmal,جَرَّة|jar‖Krug,حَرَّان|hot (person)‖(mir ist) heiß,قَرَّرَ|he decided‖er entschied'],
+['ًا','an','tanwin','أَنْ','an','ِي ُو َة','شُكْرًا|thank you‖danke,مَرْحَبًا|hello‖hallo,غَدًا|tomorrow‖morgen,أَيْضًا|also‖auch'],
+['َة','a','marbuta','أَهْ','ah','ًا ِي ُو','مَدْرَسَة|school‖Schule,قَهْوَة|coffee‖Kaffee,صُورَة|picture‖Bild,سَاعَة|clock, hour‖Uhr, Stunde'],
+['َى','aa','maqsura','آ','aː','َة ِي ُو','عَلَى|on‖auf,إِلَى|to‖zu, nach,مَتَى|when?‖wann?,مُسْتَشْفَى|hospital‖Krankenhaus'],
 ['لَا','laa','lam-alif','لَا','laː','لِي لُو لَ','سَلَام|peace‖Friede,ثَلَاثَة|three‖drei,لَا|no‖nein,بِلَاد|country‖Land'],
-['القَ','al-qa','moon','اَلقَ','alqa','الشَّ السَّ النُّ','القَمَر|the moon‖der Mond,القَلَم|the pen‖der Stift,القَهْوَة|the coffee‖der Kaffee,القَلْب|the heart‖das Herz'],
-['الشَّ','ash-sha','sun','اَلشَّ','aʃʃa','القَ البَ المَ','الشَّمْس|the sun‖die Sonne,الشَّارِع|the street‖die Straße,الشَّاي|the tea‖der Tee,الشَّهْر|the month‖der Monat'],
+['القَ','al-qa','moon','أَلْقَ','alqa','الشَّ السَّ النُّ','القَمَر|the moon‖der Mond,القَلَم|the pen‖der Stift,القَهْوَة|the coffee‖der Kaffee,القَلْب|the heart‖das Herz'],
+['الشَّ','ash-sha','sun','أَشَّ','aʃʃa','القَ البَ المَ','الشَّمْس|the sun‖die Sonne,الشَّارِع|the street‖die Straße,الشَّاي|the tea‖der Tee,الشَّهْر|the month‖der Monat'],
 ].map(([c,ar,code,say,ipa,no,ws])=>[c,ar,code,say,ipa,no,ws.split(/,(?=[\u0600-\u06FF])/).map(w=>{const[a,m]=w.split('|');const t=T(m).replace(/,/g,' /');return`${a}|${t}|${t}`}).join(',')]);
 LANG.ABC_STYLE={
   letters:'Clear, calm teacher of Modern Standard Arabic. Slow and distinct: names of single letters, as when spelling a word. Same pitch, volume and falling tone for each one.',
@@ -178,6 +179,34 @@ LANG.latin=t=>{let end='';return LANG.spoken(String(t||'').replace(/\[\[|\]\]/g,
   if(/[\u0621-\u064A]/.test(w)){const r=latWord(w,/[aiu]$/.test(end));end=r;return r}
   if(/[^ ]/.test(w))end='';
   return w.replace(/؟/g,'?').replace(/،/g,',').replace(/؛/g,';').replace(/ـ/g,'')})};
+
+/* ---------- the lesson on letter shapes, after the alphabet (Ammar, 2026-12-22) ---------- */
+/* words: [Arabic, meaning, place of the letter shown (from 0)] */
+LANG.FORMS={
+  nojoin:[...NOJOIN].join('')+'آإؤٱ',
+  intro:T('Arabic letters in a word hold hands, as in joined handwriting. So a letter looks a little different depending on whether it is joined to the letter before it, to the one after it, to both or to neither. The core of the letter and its dots stay the same.‖Arabische Buchstaben halten sich im Wort an den Händen, wie in einer Schreibschrift. Deshalb sieht ein Buchstabe etwas anders aus, je nachdem, ob er mit dem Buchstaben davor, mit dem danach, mit beiden oder mit keinem verbunden ist. Der Kern des Buchstabens und seine Punkte bleiben gleich.'),
+  t:T({when:'Which shape when? The letter ب as an example‖Welche Form wann? Am Beispiel ب',decide:'How to decide‖So findest du die richtige Form',six:'Six letters never join the next one‖Sechs Buchstaben verbinden sich nie nach links',all:'All letters in all shapes‖Alle Buchstaben in allen Formen',tap:'Tap a shape to hear the letter.‖Tippe auf eine Form, um den Buchstaben zu hören.',special:'Good to know‖Gut zu wissen',
+    whichLetter:'Which letter is this?‖Welcher Buchstabe ist das?',whichShape:'Which shape does the red letter have?‖Welche Form hat der rote Buchstabe?',joinThem:'Which word is written correctly?‖Welches Wort ist richtig geschrieben?',typeIt:'Type the word. The letters join by themselves.‖Tippe das Wort. Die Buchstaben verbinden sich von selbst.',
+    ex1:'Recognize the letter‖Buchstaben erkennen',ex2:'Which shape?‖Welche Form?',ex3:'Join the letters‖Buchstaben verbinden',ex4:'Write words‖Wörter schreiben'}),
+  pos:T({alone:['Alone‖Allein','Joined on neither side.‖Auf keiner Seite verbunden.'],start:['Start‖Anfang','Not joined to the letter before it, but to the next one.‖Nicht mit dem Buchstaben davor verbunden, aber mit dem nächsten.'],mid:['Middle‖Mitte','Joined on both sides.‖Auf beiden Seiten verbunden.'],end:['End‖Ende','Joined only to the letter before it.‖Nur mit dem Buchstaben davor verbunden.']}),
+  show:T([['بَيْت','house‖Haus',0],['كَبِير','big‖groß',1],['كَلْب','dog‖Hund',2],['كِتَاب','book‖Buch',3]]),
+  steps:T(['Read from right to left. Look at the letter before: does it join the next one? All letters do, except the six below.‖Lies von rechts nach links. Schau auf den Buchstaben davor: Verbindet er sich mit dem nächsten? Alle tun das, außer den sechs unten.','Does another letter follow, and is your own letter not one of the six? Then it joins that one, too.‖Folgt noch ein Buchstabe, und gehört dein Buchstabe nicht zu den sechs? Dann verbindet er sich auch mit diesem.','Joined on both sides: middle shape. Only to the next: start shape. Only to the one before: end shape. On neither side: alone.‖Auf beiden Seiten verbunden: Form für die Mitte. Nur mit dem nächsten: Anfang. Nur mit dem davor: Ende. Auf keiner Seite: allein.']),
+  sixShown:'ا د ذ ر ز و',
+  sixText:T('These letters join the one before them, but never the one after. The next letter starts anew, with its start shape or alone, even in the middle of a word. “Start” and “end” therefore mean the joined group, not the whole word.‖Diese Buchstaben verbinden sich mit dem davor, aber nie mit dem danach. Der nächste Buchstabe fängt neu an, mit der Anfangsform oder allein, auch mitten im Wort. „Anfang“ und „Ende“ meinen also die verbundene Gruppe, nicht das ganze Wort.'),
+  sixWords:T([['دَرْس','lesson: س stands alone, because ر does not join‖Lektion: س steht allein, weil ر sich nicht verbindet',2],['مَدْرَسَة','school: س has its start shape in the middle of the word‖Schule: س hat mitten im Wort die Anfangsform',3],['سُوق','market: ق stands alone after و‖Markt: ق steht nach و allein',2]]),
+  groups:T([
+    {l:'بتثني',note:'One small tooth, only the dots differ. Alone and at the end, ن and ي have a deep bowl of their own.‖Ein kleiner Zacken, nur die Punkte sind verschieden. Allein und am Ende haben ن und ي einen eigenen tiefen Bogen.'},
+    {l:'جحخ',note:'At the start and in the middle the big bowl disappears.‖Am Anfang und in der Mitte verschwindet der große Bogen.'},
+    {l:'سشصض',note:'The tail is only there alone and at the end.‖Den Bogen nach unten gibt es nur allein und am Ende.'},
+    {l:'طظ',note:'Almost the same in every shape.‖In jeder Form fast gleich.'},
+    {l:'عغ',note:'These change the most: open at the start, a small closed knot in the middle.‖Sie ändern sich am stärksten: am Anfang offen, in der Mitte ein kleiner geschlossener Knoten.'},
+    {l:'فق',note:'A small loop. ف has one dot, ق has two; only at the end are the tails different.‖Eine kleine Schlaufe. ف hat einen Punkt, ق zwei; nur am Ende ist der Bogen verschieden.'},
+    {l:'كلمه',note:'Look closely at ه: it has four quite different shapes.‖Schau dir ه genau an: Es hat vier recht verschiedene Formen.'},
+    {l:'ادذرزو',note:'The six that never join the next letter: only two shapes, with or without a line to the letter before.‖Die sechs, die sich nie nach links verbinden: nur zwei Formen, mit oder ohne Strich zum Buchstaben davor.'}]),
+  special:T(['ة and ى stand only at the end of a word: مَدْرَسَة, عَلَى.‖ة und ى stehen nur am Wortende: مَدْرَسَة, عَلَى.','The hamza ء on its own never joins: مَاء, سَمَاء.‖Das einzelne Hamza ء verbindet sich nie: مَاء, سَمَاء.','ل and ا together are written as one sign: لا, as in سَلَام.‖ل und ا zusammen schreibt man als ein Zeichen: لا, wie in سَلَام.','On a phone or computer you type only the letters. The right shape appears by itself.‖Am Handy oder Computer tippst du nur die Buchstaben. Die richtige Form erscheint von selbst.']),
+  which:[['بَيْت',0],['كَبِير',1],['كَلْب',2],['كِتَاب',3],['عَيْن',0],['سَاعَة',2],['شَارِع',3],['هَاتِف',0],['نَهْر',1],['دَرْس',2],['مَدْرَسَة',3],['قَلَم',2]],
+  join:T([['كِتَاب','book‖Buch'],['بَيْت','house‖Haus'],['قَلَم','pen‖Stift'],['مَدْرَسَة','school‖Schule'],['جَمِيل','beautiful‖schön'],['هَاتِف','telephone‖Telefon'],['طَالِب','student‖Student'],['بِنْت','girl‖Mädchen'],['مَطْعَم','restaurant‖Restaurant'],['حَلِيب','milk‖Milch']]), // at least two joins each
+  type:T([['بَاب','door‖Tür'],['بِنْت','girl‖Mädchen'],['خُبْز','bread‖Brot'],['صَدِيق','friend‖Freund'],['مَطْعَم','restaurant‖Restaurant'],['سَيَّارَة','car‖Auto'],['حَلِيب','milk‖Milch'],['طَاوِلَة','table‖Tisch'],['نَهْر','river‖Fluss'],['شَمْس','sun‖Sonne']])};
 
 /* ---------- onboarding, topics, goals ---------- */
 LANG.NEEDS=T([['Speaking','Speaking with confidence‖Sicher sprechen'],['Listening','Understanding what I hear‖Verstehen, was ich höre'],['Reading','Reading Arabic script and texts‖Arabische Schrift und Texte lesen'],['Writing','Writing messages‖Nachrichten schreiben'],['Grammar','Grammar‖Grammatik'],['Vocabulary','Vocabulary‖Wortschatz'],['Pronunciation','Pronunciation‖Aussprache']]);

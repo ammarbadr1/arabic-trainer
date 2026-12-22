@@ -171,7 +171,7 @@ const latWord=(w,joined)=>{
 const KEEP=new Set(['أَنَا','أَنْتَ','أَنْتِ','هُوَ','هِيَ','نَحْنُ','لَكَ','لَكِ','مَعَكَ','بِكَ','عِنْدَكَ','لَدَيْكَ']),T_NOUN=/^(?:بَيْت|بِنْت|أُخْت|تَحْت|وَقْت|سَبْت|زَيْت|صَوْت|مَوْت)/;
 const bare=w=>w.replace(/[\u064B-\u0652\u0670]/g,'');
 const pausal=w=>{
-  const b=bare(w);if(b.length<2||KEEP.has(w)||/[ـًٱ]/.test(w.slice(0,1))||/ًا$|اً$|ءً$/.test(w))return w;
+  const b=bare(w);if(b.length<2||KEEP.has(w)||KEEP_IN.test(w)||/[ـًٱ]/.test(w.slice(0,1))||/ًا$|اً$|ءً$/.test(w))return w;
   if(!/^ال/.test(b)&&(/[\u0652\u0621-\u0626\u0628-\u064A]ت[َُِ]$/.test(w)&&!/اتُ?[َُِ]?$/.test(b+w.slice(-1))&&!T_NOUN.test(w)||/[ُْو]\u0651?كَ$|كِ$/.test(w)))return w;
   const s=w.replace(/[\u064B-\u0650]+(\u0651?)$/,'$1').replace(/\u0651[\u064B-\u0650]+$/,'\u0651'),l=s.slice(-1),p=s.slice(-2,-1);
   if(/[\u0651\u0652\u0670اىةآ]/.test(l))return s;

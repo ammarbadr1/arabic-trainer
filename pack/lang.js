@@ -179,9 +179,16 @@ const pausal=w=>{
   if(s===b&&(b==='أنت'||b==='نحن'||b.length>3&&l==='ت'))return s; // without signs: ذهبت can be I, you or she
   return s+'\u0652'};
 const AR_WORD=/^[\u0621-\u0652\u0670\u0671]+$/;
-/* every part between commas and slashes that is one word; a sentence stays as it is */
-LANG.spoken=t=>{const ps=String(t||'').split(/(\s*[,،/]\s*)/),w=ps.map(p=>p.match(/^(\s*)([^\s.!?؟…]+)([\s.!?؟…]*)$/));
-  if(!ps.every((p,i)=>i%2||w[i]&&AR_WORD.test(w[i][2])))return t;
+/* in a sentence the word before every pause (comma, full stop, question mark, end of the text …) ends the same way (Ammar, 2026-12-22),
+   there also «you» endings: مِنْ فَضْلِكْ. Only pronouns standing by themselves keep their vowel: أَنْتَ / أَنْتِ, هُوَ, هِيَ, أَنَا */
+const KEEP_IN=/^(?:[وف]َ)?(?:أَنَا|أَنْتَ|أَنْتِ|هُوَ|هِيَ)$/,HAS_END=/[\u064B-\u0650]\u0651?$|\u0651[\u064B-\u0650]$/;
+const pausalIn=w=>{if(KEEP_IN.test(w))return w;if(!HAS_END.test(w)||bare(w).length<2||/^[ـ\u064B-\u0652]|ًا$|اً$|ءً$/.test(w))return pausal(w);
+  const s=w.replace(/[\u064B-\u0650]+(\u0651?)$/,'$1').replace(/\u0651[\u064B-\u0650]+$/,'\u0651');
+  return/[\u0651اىةآ]$/.test(s)||/[^ا\u0652][وي]$/.test(s)?s:s+'\u0652'};
+const PAUSE=/[\u0621-\u0652\u0670\u0671]+(?=[»"”’')\]]*\s*(?:[.,،؛;:!?؟…/\n–—]|-\s|$))/g;
+/* every part between commas and slashes is one word: words standing alone; else a sentence */
+LANG.spoken=t=>{t=String(t||'');const ps=t.split(/(\s*[,،/]\s*)/),w=ps.map(p=>p.match(/^(\s*)([^\s.!?؟…]+)([\s.!?؟…]*)$/));
+  if(!ps.every((p,i)=>i%2||w[i]&&AR_WORD.test(w[i][2])))return t.replace(PAUSE,pausalIn);
   return ps.map((p,i)=>i%2?p:w[i][1]+pausal(w[i][2])+w[i][3]).join('')};
 /* letter names too, also inside a spelled word and in names of two words: «تَاءْ مَرْبُوطَة» */
 for(const r of LANG.ABC_ROWS)r[2]=LANG.SAY[r[0]]=r[2].split(' ').map(pausal).join(' ');

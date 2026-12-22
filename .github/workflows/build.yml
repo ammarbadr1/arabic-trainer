@@ -14,7 +14,7 @@ concurrency:
   group: build
   cancel-in-progress: false
 env:
-  ENGINE_REF: arabic-engine
+  ENGINE_REF: main
 jobs:
   build:
     runs-on: ubuntu-latest

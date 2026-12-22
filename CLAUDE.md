@@ -20,7 +20,6 @@ Third app of the family of `ammarbadr1/deutsch-trainer`. This repository holds t
   in the vowels (أَنْتَ / أَنْتِ, case endings, أَنَّ / إِنَّ) must therefore be a choice exercise, never a gap.
 - `LANG.app.store` (`ar`) and `LANG.app.col` (`ar_`) must never change: users' saved data and shared lessons depend on them.
 - **Release**: raise `LANG.app.version` on every change to the pack.
-- `ENGINE_REF` in the workflow is `arabic-engine` until that branch is merged into `main` of deutsch-trainer.
 
 ## Check, build, try
 

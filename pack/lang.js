@@ -172,6 +172,8 @@ const AR_WORD=/^[\u0621-\u0652\u0670\u0671]+$/;
 LANG.spoken=t=>{const ps=String(t||'').split(/(\s*[,،/]\s*)/),w=ps.map(p=>p.match(/^(\s*)([^\s.!?؟…]+)([\s.!?؟…]*)$/));
   if(!ps.every((p,i)=>i%2||w[i]&&AR_WORD.test(w[i][2])))return t;
   return ps.map((p,i)=>i%2?p:w[i][1]+pausal(w[i][2])+w[i][3]).join('')};
+/* letter names too, also inside a spelled word and in names of two words: «تَاءْ مَرْبُوطَة» */
+for(const r of LANG.ABC_ROWS)r[2]=LANG.SAY[r[0]]=r[2].split(' ').map(pausal).join(' ');
 LANG.latin=t=>{let end='';return LANG.spoken(String(t||'').replace(/\[\[|\]\]/g,'')).replace(/[\u0621-\u0652\u0670\u0671]+|[^\u0621-\u0652\u0670\u0671]+/g,w=>{
   if(/[\u0621-\u064A]/.test(w)){const r=latWord(w,/[aiu]$/.test(end));end=r;return r}
   if(/[^ ]/.test(w))end='';

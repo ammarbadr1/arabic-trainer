@@ -23,7 +23,7 @@ const UI={
 Object.assign(LANG,{
   code:'ar',bcp:'ar-SA',voiceRe:/^ar/i,name:'Arabic',greeting:'مَرْحَبًا! كَيْفَ حَالُكَ اليَوْم؟',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:6,
+  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:7,
     index:{description:'Learn Modern Standard Arabic from A1 to C2, with explanations in English and German: lessons, conversation, review cards and pronunciation.',tag:'تَكَلَّمِ العَرَبِيَّة',writePlaceholder:'اكتب هنا بالعربية …',graphPlaceholder:'كتاب، ذهب، جميل …',wordPlaceholder:'مَوْعِد',themeColor:'#0f766e'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['صَحِيح','خَطَأ'],
@@ -33,7 +33,7 @@ Object.assign(LANG,{
      vowel signs, the seat of the hamza on alif, tatweel, Arabic punctuation */
   rtl:true,letters:'\u0621-\u064A\u064B-\u0652\u0670\u0671',
   norm:s=>s.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640\u200c\u200d]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[،؛؟]/g,' '),
-  keyboard:{rows:[[...'ضصثقفغعهخحج'],[...'شسيبلاتنمكط'],[...'ذءؤرىةوزظد'],[...'أإآئ؟،']],signs:['َ','ُ','ِ','ْ','ّ','ً','ٌ','ٍ']},
+  keyboard:{ask:LANG.two('Do you have an Arabic keyboard on this device?‖Hast du auf diesem Gerät eine arabische Tastatur?'),rows:[[...'ضصثقفغعهخحج'],[...'شسيبلاتنمكط'],[...'ذءؤرىةوزظد'],[...'أإآئ؟،']],signs:['َ','ُ','ِ','ْ','ّ','ً','ٌ','ٍ']},
   uiText:(s,l)=>{for(const part of UI[l==='de'?'de':'en'])for(const[a,b]of part)if(s.includes(a))s=s.split(a).join(b);return s},
   nativeNames:{ar:'Arabic',en:'English',de:'German',other:'another language'},
   fromNative:{English:'from English',German:'from German',other:'from the first language'},

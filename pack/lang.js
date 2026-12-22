@@ -23,7 +23,7 @@ const UI={
 Object.assign(LANG,{
   code:'ar',bcp:'ar-SA',voiceRe:/^ar/i,name:'Arabic',greeting:'مَرْحَبًا! كَيْفَ حَالُكَ اليَوْم؟',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:2,
+  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:3,
     index:{description:'Learn Modern Standard Arabic from A1 to C2, with explanations in English and German: lessons, conversation, review cards and pronunciation.',tag:'تَكَلَّمِ العَرَبِيَّة',writePlaceholder:'اكتب هنا بالعربية …',graphPlaceholder:'كتاب، ذهب، جميل …',wordPlaceholder:'مَوْعِد',themeColor:'#0f766e'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['صَحِيح','خَطَأ'],
@@ -129,6 +129,35 @@ LANG.ABC_STYLE={
   sounds:'Clear, calm teacher of Modern Standard Arabic. Slow and distinct: tiny syllables exactly as vocalized, never spelled out. Same volume for each one.',
   words:'Clear, calm teacher of Modern Standard Arabic reading a word list to beginners in pausal form: slow and distinct, same volume and falling tone for each word.',
   phrases:'Clear, friendly teacher of Modern Standard Arabic reading single example sentences to beginners: a little slow, natural intonation, no long pause inside a sentence.'};
+
+/* ---------- Latin transcription ---------- */
+/* Fully vocalized Arabic in Latin letters, for beginners who cannot read the script yet. The same signs as in LANG.ABC_ROWS:
+   aa ii uu are long, a dot below marks ḥ ṣ ḍ ṭ ẓ, ʿ is ع and ʾ the hamza (left out at the start of a word).
+   Shown by the engine on the alphabet page and in the pronoun lesson. */
+LANG.LATIN_NOTE=LANG.two('Small Latin letters show the sound: aa, ii, uu are long vowels, a dot below marks the strong sounds (ḥ, ṣ, ḍ, ṭ, ẓ), ʿ is ع.‖Die kleine lateinische Schrift zeigt den Klang: aa, ii, uu sind lange Vokale, ein Punkt unter dem Buchstaben steht für die starken Laute (ḥ, ṣ, ḍ, ṭ, ẓ), ʿ ist ع.');
+const LAT={ا:'',أ:'ʾ',إ:'ʾ',آ:'ʾaa',ؤ:'ʾ',ئ:'ʾ',ء:'ʾ',ٱ:'',ب:'b',ت:'t',ث:'th',ج:'j',ح:'ḥ',خ:'kh',د:'d',ذ:'dh',ر:'r',ز:'z',س:'s',ش:'sh',ص:'ṣ',ض:'ḍ',ط:'ṭ',ظ:'ẓ',ع:'ʿ',غ:'gh',ف:'f',ق:'q',ك:'k',ل:'l',م:'m',ن:'n',ه:'h',و:'w',ي:'y',ى:'',ة:'t'},
+  SIGN={'\u064E':'a','\u064F':'u','\u0650':'i','\u064B':'an','\u064C':'un','\u064D':'in','\u0670':'aa'},SUN=new Set([...'تثدذرزسشصضطظلن']);
+/* one word; joined: the word before ends in a vowel, so the article loses its a */
+const latWord=(w,joined)=>{
+  if(w==='أَنَا')return'ana'; // written with a long a, spoken with a short one
+  if(/^وَ(?=[أمت]|هُ|هِ|لِي)/.test(w))return'wa-'+latWord(w.slice(2)); // «and» is written together with the next word
+  const us=[...w.matchAll(/([\u0621-\u064A\u0671])([\u064B-\u0652\u0670]*)/g)].map(m=>{const s=m[2],v=[...s].map(c=>SIGN[c]||'').join('');return{l:m[1],v:s.includes('\u0670')?'aa':v,dbl:s.includes('\u0651'),none:s.includes('\u0652')}});
+  let out='',i=0;const al=()=>us[i]&&us[i].l==='ا'&&!us[i].v&&us[i+1]&&us[i+1].l==='ل'&&!us[i+1].v&&us[i+2];
+  /* و ف ب ك written together with the article */
+  if(!al()&&us.length>4&&'وفبك'.includes(us[0].l)&&us[0].v){i=1;if(al())out=LAT[us[0].l]+us[0].v+'-';else i=0}
+  if(al()){const n=us[i+2],sun=SUN.has(n.l)&&n.dbl;out+=(joined||out?'':'a')+(sun?LAT[n.l]:'l')+'-';if(sun)n.dbl=false;i+=2}
+  const from=i;
+  for(;i<us.length;i++){const{l,v,dbl,none}=us[i],p=out.slice(-1),last=i===us.length-1;
+    if(!v&&!dbl&&!none){if((l==='ا'||l==='ى')&&(p==='a'||out.endsWith('an'))){if(p==='a'&&!out.endsWith('aa'))out+='a';continue}
+      if(l==='و'&&p==='u'||l==='ي'&&p==='i'){out+=p;continue}}
+    if(l==='ة'&&last&&!v)continue;
+    let c=LAT[l];if(i===from&&!out&&c[0]==='ʾ')c=c.slice(1);
+    out+=c;if(dbl)out+=c;out+=v}
+  return out};
+LANG.latin=t=>{let end='';return String(t||'').replace(/\[\[|\]\]/g,'').replace(/[\u0621-\u0652\u0670\u0671]+|[^\u0621-\u0652\u0670\u0671]+/g,w=>{
+  if(/[\u0621-\u064A]/.test(w)){const r=latWord(w,/[aiu]$/.test(end));end=r;return r}
+  if(/[^ ]/.test(w))end='';
+  return w.replace(/؟/g,'?').replace(/،/g,',').replace(/؛/g,';').replace(/ـ/g,'')})};
 
 /* ---------- onboarding, topics, goals ---------- */
 LANG.NEEDS=T([['Speaking','Speaking with confidence‖Sicher sprechen'],['Listening','Understanding what I hear‖Verstehen, was ich höre'],['Reading','Reading Arabic script and texts‖Arabische Schrift und Texte lesen'],['Writing','Writing messages‖Nachrichten schreiben'],['Grammar','Grammar‖Grammatik'],['Vocabulary','Vocabulary‖Wortschatz'],['Pronunciation','Pronunciation‖Aussprache']]);

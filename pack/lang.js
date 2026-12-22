@@ -23,7 +23,7 @@ const UI={
 Object.assign(LANG,{
   code:'ar',bcp:'ar-SA',voiceRe:/^ar/i,name:'Arabic',greeting:'مَرْحَبًا! كَيْفَ حَالُكَ اليَوْم؟',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:5,
+  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:6,
     index:{description:'Learn Modern Standard Arabic from A1 to C2, with explanations in English and German: lessons, conversation, review cards and pronunciation.',tag:'تَكَلَّمِ العَرَبِيَّة',writePlaceholder:'اكتب هنا بالعربية …',graphPlaceholder:'كتاب، ذهب، جميل …',wordPlaceholder:'مَوْعِد',themeColor:'#0f766e'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['صَحِيح','خَطَأ'],
@@ -108,6 +108,16 @@ LANG.CONFUSE=[['ب','ت','ث','ن'],['ج','ح','خ'],['د','ذ','ض'],['ر','ز'
 LANG.ABBR=[['باب','door‖Tür'],['بيت','house‖Haus'],['قلم','pen‖Stift'],['نور','light‖Licht'],['شمس','sun‖Sonne'],['خبز','bread‖Brot'],['ملح','salt‖Salz'],['درس','lesson‖Lektion'],['ولد','boy‖Junge'],['سوق','market‖Markt'],['صديق','friend‖Freund'],['طعام','food‖Essen']].map(([w,m])=>[w,T(m),T(m)]);
 LANG.SURNAMES=['سمير','كريم','ليلى','سلمى','يوسف','طارق','نور','خالد','هدى','مريم','جميل','زينب','حسن','فاطمة','منصور'];
 /* signs and letter groups: what is written, sound, clip code, what the voice says, IPA, wrong choices, words (Arabic|meaning) */
+/* the signs above and below the letters (Ammar, 2026-12-22): [sign, name, explanation, [[word, meaning], …]] */
+LANG.ABC_SIGNS=T({title:'The signs above and below the letters‖Die Zeichen über und unter den Buchstaben',
+  intro:'They tell you what to say after a letter. You see them in the first lessons; later texts mostly leave them out.‖Sie zeigen, was man nach einem Buchstaben spricht. In den ersten Lektionen stehen sie immer da, spätere Texte lassen sie meist weg.',
+  rows:[
+    ['بَ','فَتْحَة','A short a after the letter.‖Ein kurzes a nach dem Buchstaben.',[['قَلَم','pen‖Stift']]],
+    ['بِ','كَسْرَة','A short i after the letter. Of the three short vowels only this one stands below the letter.‖Ein kurzes i nach dem Buchstaben. Von den drei kurzen Vokalen steht nur dieser unter dem Buchstaben.',[['بِنْت','girl‖Mädchen']]],
+    ['بُ','ضَمَّة','A short u after the letter.‖Ein kurzes u nach dem Buchstaben.',[['خُبْز','bread‖Brot']]],
+    ['بْ','سُكُون','No vowel: the letter is spoken on its own, and the next one follows directly.‖Kein Vokal: Der Buchstabe wird allein gesprochen, der nächste folgt direkt.',[['شَمْس','sun‖Sonne']]],
+    ['بّ','شَدَّة','The letter is doubled: you write it once and say it twice. Hold it a little longer, the first ends one syllable and the second begins the next: dar-ras. This can change the meaning. The vowel sign stands on top of the shadda; an i is often written right below it.‖Der Buchstabe ist verdoppelt: Man schreibt ihn einmal und spricht ihn zweimal. Halte ihn etwas länger, der erste beendet eine Silbe, der zweite beginnt die nächste: dar-ras. Das kann die Bedeutung ändern. Das Vokalzeichen steht über der Schadda; ein i steht oft direkt darunter.',[['دَرَسَ','he studied‖er lernte'],['دَرَّسَ','he taught‖er unterrichtete'],['حَمَام','pigeons‖Tauben'],['حَمَّام','bathroom‖Badezimmer']]],
+    ['بًا بٍ بٌ','تَنْوِين','A doubled vowel sign at the end of a word: -an, -in, -un. It is mostly the ending of a noun without ال. When a word stands alone, only words with ـًا keep it.‖Ein verdoppeltes Vokalzeichen am Wortende: -an, -in, -un. Es ist meist die Endung eines Nomens ohne ال. Steht ein Wort allein, behalten es nur Wörter mit ـًا.',[['شُكْرًا','thank you‖danke'],['بَيْتٌ كَبِير','a big house‖ein großes Haus']]]]});
 LANG.COMBO_GAP=500; // sound · half a second · sound · half a second · word
 LANG.COMBO_ROWS=[
 ['بَ','ba','fatha','بَ','ba','بِ بُ بُو','بَيْت|house‖Haus,بَحْر|sea‖Meer,بَقَرَة|cow‖Kuh,بَلَد|country‖Land'],

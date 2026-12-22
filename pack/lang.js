@@ -23,7 +23,7 @@ const UI={
 Object.assign(LANG,{
   code:'ar',bcp:'ar-SA',voiceRe:/^ar/i,name:'Arabic',greeting:'مَرْحَبًا! كَيْفَ حَالُكَ اليَوْم؟',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:3,
+  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:4,
     index:{description:'Learn Modern Standard Arabic from A1 to C2, with explanations in English and German: lessons, conversation, review cards and pronunciation.',tag:'تَكَلَّمِ العَرَبِيَّة',writePlaceholder:'اكتب هنا بالعربية …',graphPlaceholder:'كتاب، ذهب، جميل …',wordPlaceholder:'مَوْعِد',themeColor:'#0f766e'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['صَحِيح','خَطَأ'],
@@ -127,8 +127,8 @@ LANG.COMBO_ROWS=[
 LANG.ABC_STYLE={
   letters:'Clear, calm teacher of Modern Standard Arabic. Slow and distinct: names of single letters, as when spelling a word. Same pitch, volume and falling tone for each one.',
   sounds:'Clear, calm teacher of Modern Standard Arabic. Slow and distinct: tiny syllables exactly as vocalized, never spelled out. Same volume for each one.',
-  words:'Clear, calm teacher of Modern Standard Arabic reading a word list to beginners in pausal form: slow and distinct, same volume and falling tone for each word.',
-  phrases:'Clear, friendly teacher of Modern Standard Arabic reading single example sentences to beginners: a little slow, natural intonation, no long pause inside a sentence.'};
+  words:'Clear, calm teacher of Modern Standard Arabic reading a word list to beginners in pausal form (each word ends on a consonant, no case vowel, no tanwin): slow and distinct, same volume and falling tone for each word.',
+  phrases:'Clear, friendly teacher of Modern Standard Arabic reading single example sentences to beginners (a single word alone ends in pausal form): a little slow, natural intonation, no long pause inside a sentence.'};
 
 /* ---------- Latin transcription ---------- */
 /* Fully vocalized Arabic in Latin letters, for beginners who cannot read the script yet. The same signs as in LANG.ABC_ROWS:
@@ -151,10 +151,28 @@ const latWord=(w,joined)=>{
     if(!v&&!dbl&&!none){if((l==='ا'||l==='ى')&&(p==='a'||out.endsWith('an'))){if(p==='a'&&!out.endsWith('aa'))out+='a';continue}
       if(l==='و'&&p==='u'||l==='ي'&&p==='i'){out+=p;continue}}
     if(l==='ة'&&last&&!v)continue;
-    let c=LAT[l];if(i===from&&!out&&c[0]==='ʾ')c=c.slice(1);
+    let c=LAT[l]||'';if(i===from&&!out&&c[0]==='ʾ')c=c.slice(1);
     out+=c;if(dbl)out+=c;out+=v}
   return out};
-LANG.latin=t=>{let end='';return String(t||'').replace(/\[\[|\]\]/g,'').replace(/[\u0621-\u0652\u0670\u0671]+|[^\u0621-\u0652\u0670\u0671]+/g,w=>{
+/* a single word outside a sentence ends on a consonant: no last vowel, no tanwin (Ammar, 2026-12-22). A voice left alone with
+   «بَيْت» may add a case ending, so it gets «بَيْتْ». The ending stays where it is what the word means or teaches: pronouns, «you»
+   endings (ذَهَبْتَ / ذَهَبْتِ, بَيْتُكَ / بَيْتُكِ), adverbs and objects written with ًا (شُكْرًا), single letters and endings */
+const KEEP=new Set(['أَنَا','أَنْتَ','أَنْتِ','هُوَ','هِيَ','نَحْنُ','لَكَ','لَكِ','مَعَكَ','بِكَ','عِنْدَكَ','لَدَيْكَ']),T_NOUN=/^(?:بَيْت|بِنْت|أُخْت|تَحْت|وَقْت|سَبْت|زَيْت|صَوْت|مَوْت)/;
+const bare=w=>w.replace(/[\u064B-\u0652\u0670]/g,'');
+const pausal=w=>{
+  const b=bare(w);if(b.length<2||KEEP.has(w)||/[ـًٱ]/.test(w.slice(0,1))||/ًا$|اً$|ءً$/.test(w))return w;
+  if(!/^ال/.test(b)&&(/[\u0652\u0621-\u0626\u0628-\u064A]ت[َُِ]$/.test(w)&&!/اتُ?[َُِ]?$/.test(b+w.slice(-1))&&!T_NOUN.test(w)||/[ُْو]\u0651?كَ$|كِ$/.test(w)))return w;
+  const s=w.replace(/[\u064B-\u0650]+(\u0651?)$/,'$1').replace(/\u0651[\u064B-\u0650]+$/,'\u0651'),l=s.slice(-1),p=s.slice(-2,-1);
+  if(/[\u0651\u0652\u0670اىةآ]/.test(l))return s;
+  if(/[وي]/.test(l)&&!/[ا\u0652]/.test(p))return s; // a long vowel, or not certain without signs
+  if(s===b&&(b==='أنت'||b==='نحن'||b.length>3&&l==='ت'))return s; // without signs: ذهبت can be I, you or she
+  return s+'\u0652'};
+const AR_WORD=/^[\u0621-\u0652\u0670\u0671]+$/;
+/* every part between commas and slashes that is one word; a sentence stays as it is */
+LANG.spoken=t=>{const ps=String(t||'').split(/(\s*[,،/]\s*)/),w=ps.map(p=>p.match(/^(\s*)([^\s.!?؟…]+)([\s.!?؟…]*)$/));
+  if(!ps.every((p,i)=>i%2||w[i]&&AR_WORD.test(w[i][2])))return t;
+  return ps.map((p,i)=>i%2?p:w[i][1]+pausal(w[i][2])+w[i][3]).join('')};
+LANG.latin=t=>{let end='';return LANG.spoken(String(t||'').replace(/\[\[|\]\]/g,'')).replace(/[\u0621-\u0652\u0670\u0671]+|[^\u0621-\u0652\u0670\u0671]+/g,w=>{
   if(/[\u0621-\u064A]/.test(w)){const r=latWord(w,/[aiu]$/.test(end));end=r;return r}
   if(/[^ ]/.test(w))end='';
   return w.replace(/؟/g,'?').replace(/،/g,',').replace(/؛/g,';').replace(/ـ/g,'')})};

@@ -34,6 +34,8 @@ jobs:
         run: node engine/tools/check-engine.mjs app
       - name: Check the lessons and exercises
         run: node engine/tools/check-course.mjs app
+      - name: Check the grammar lessons
+        run: node engine/tools/check-grammar.mjs app
       - name: Put the app together
         run: node engine/tools/build-app.mjs app site
       - uses: actions/upload-artifact@v4

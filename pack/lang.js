@@ -14,16 +14,16 @@ LANG.two=x=>typeof x==='string'?(x.includes('‖')?x.split('‖')[ui==='de'?1:0]
 /* the interface is written for the German app (for Arabic speakers); this puts Arabic in at display time */
 const rules=xs=>xs.sort((a,b)=>b[0].length-a[0].length);
 const UI={
- en:[rules([['in your language, German or English','in your language or Arabic'],['in Arabic or German','in English or Arabic'],['in German, Arabic or English','in Arabic or English'],['An Arabic or English word','An English word'],['Arabic translation','translation'],['Difference from Arabic','Difference from English'],['think in Arabic','think in English'],['Your name in Arabic','Your name in Arabic'],
+ en:[rules([['in your language, German or English','in your language or Arabic'],['in Arabic or German','in English or Arabic'],['in German, Arabic or English','in Arabic or English'],['An Arabic or English word','An English word'],['Arabic translation','translation'],['Difference from Arabic','Difference from English'],['Compared with Arabic','Compared with your language'],['think in Arabic','think in English'],['Your name in Arabic','Your name in Arabic'],
    [' (like DTZ)',''],[', or DTZ exam practice',''],[', or the DTZ exam',''],[' (with der/die/das for nouns)',''],['; its colour shows its gender: der, die or das',''],['the DE-DE-AR dictionary','the dictionary'],['Deutsch, then','Arabic, then']]),
   rules([['in Germany','in an Arab country'],['Germans','Arabic speakers'],['A German','An Arabic'],['a German','an Arabic'],['German','Arabic'],['Deutsch','Arabic'],['Transkript','Transcript'],['Feierabend','بِالعَافِيَة']])],
- de:[rules([['auf Deutsch, Arabisch oder Englisch','auf Arabisch oder Deutsch'],['auf Arabisch oder Deutsch','auf Deutsch oder Arabisch'],['arabische Übersetzung','Übersetzung'],['arabischen Übersetzung','Übersetzung'],[' (wie DTZ)',''],[' (mit der/die/das bei Nomen)','']]),
+ de:[rules([['Vergleich mit Arabisch','Vergleich mit deiner Sprache'],['auf Deutsch, Arabisch oder Englisch','auf Arabisch oder Deutsch'],['auf Arabisch oder Deutsch','auf Deutsch oder Arabisch'],['arabische Übersetzung','Übersetzung'],['arabischen Übersetzung','Übersetzung'],[' (wie DTZ)',''],[' (mit der/die/das bei Nomen)','']]),
   rules([['in Deutschland','in einem arabischen Land'],['Deutschlerner','Arabischlerner'],['Deutschkurs','Arabischkurs'],['Deutschen','Arabischsprachigen'],['Deutsche ','Arabische '],['deutsche','arabische'],['Deutsche','Arabische'],['deutsch','arabisch'],['Deutsch','Arabisch'],['Feierabend','بِالعَافِيَة']])]
 };
 Object.assign(LANG,{
   code:'ar',bcp:'ar-SA',voiceRe:/^ar/i,name:'Arabic',greeting:'مَرْحَبًا! كَيْفَ حَالُكَ اليَوْم؟',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:9,
+  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:10,
     index:{description:'Learn Modern Standard Arabic from A1 to C2, with explanations in English and German: lessons, conversation, review cards and pronunciation.',tag:'تَكَلَّمِ العَرَبِيَّة',writePlaceholder:'اكتب هنا بالعربية …',graphPlaceholder:'كتاب، ذهب، جميل …',wordPlaceholder:'مَوْعِد',themeColor:'#0f766e'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['صَحِيح','خَطَأ'],

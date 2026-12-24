@@ -23,7 +23,7 @@ const UI={
 Object.assign(LANG,{
   code:'ar',bcp:'ar-SA',voiceRe:/^ar/i,name:'Arabic',greeting:'مَرْحَبًا! كَيْفَ حَالُكَ اليَوْم؟',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:11,
+  app:{id:'arabic-trainer',title:LANG.two('Arabic Coach‖Arabisch-Coach'),tagline:'Learn Arabic',store:'ar',col:'ar_',shareFile:'arabic-lesson.jpg',repo:'ammarbadr1/arabic-trainer',site:'https://ammarbadr1.github.io/arabic-trainer/',version:12,
     index:{description:'Learn Modern Standard Arabic from A1 to C2, with explanations in English and German: lessons, conversation, review cards and pronunciation.',tag:'تَكَلَّمِ العَرَبِيَّة',writePlaceholder:'اكتب هنا بالعربية …',graphPlaceholder:'كتاب، ذهب، جميل …',wordPlaceholder:'مَوْعِد',themeColor:'#0f766e'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['صَحِيح','خَطَأ'],

@@ -4,6 +4,54 @@
 (()=>{
 'use strict';
 const U=LANG.GRAM.unit;
+/* start and end of a word, for the patterns of the own texts (compared without vowel signs) */
+const B='(?<!\\p{L})',E='(?!\\p{L})';
+
+/* ---------- a1-1: sentences without a verb ---------- */
+U('A1',0,{focus:'form',core:['n'],minutes:12,about:"I am, you are, she is: in Arabic you only need the person and the information.|Ich bin, du bist, sie ist: Im Arabischen brauchst du nur die Person und die Aussage.",
+ skills:{
+  n:["A sentence without “to be”|Ein Satz ohne „sein“",'rc',"Put the person first, then what you say about them: أَنَا طَالِب. There is no word for “am, is, are”.|Zuerst die Person, dann die Aussage: أَنَا طَالِب. Ein Wort für „bin, bist, ist“ gibt es nicht."],
+  y:["The right pronoun|Das richtige Pronomen",'rc',"أَنَا I, أَنْتَ you (to a man), أَنْتِ you (to a woman), هُوَ he, هِيَ she, نَحْنُ we, هُمْ they.|أَنَا ich, أَنْتَ du (zu einem Mann), أَنْتِ du (zu einer Frau), هُوَ er, هِيَ sie, نَحْنُ wir, هُمْ sie (Mehrzahl)."],
+  w:["Where from, and where|Woher und wo",'c',"مِنْ says where someone comes from, فِي says where someone is.|مِنْ sagt, woher jemand kommt, فِي sagt, wo jemand ist."]},
+ cards:{
+  need:["Why do you need this?|Wozu brauchst du das?","You want to say who you are and where you come from. That takes only two or three words in Arabic.|Du möchtest sagen, wer du bist und woher du kommst. Auf Arabisch reichen dafür zwei oder drei Wörter."],
+  context:["The first day of the course|Der erste Tag im Kurs",{ex:[["أَنَا لِينَا.","I am Lina.|Ich bin Lina."],["أَنَا مِنْ بَرْلِين.","I am from Berlin.|Ich bin aus Berlin."],["هُوَ مُهَنْدِس.","He is an engineer.|Er ist Ingenieur."],["هِيَ مُعَلِّمَة.","She is a teacher.|Sie ist Lehrerin."]]},"Count the words in Arabic and in the translation. Which word is missing in Arabic?|Zähle die Wörter auf Arabisch und in der Übersetzung. Welches Wort fehlt im Arabischen?"],
+  n:["Two words make a sentence|Zwei Wörter sind ein Satz",{table:[["Person|Person","Information|Aussage",""],["أَنَا","طَالِب","I am a student|ich bin Student"],["هِيَ","مُهَنْدِسَة","she is an engineer|sie ist Ingenieurin"],["دَانِيَال","مِنْ لَنْدَن","Daniel is from London|Daniel ist aus London"]]},"Nothing is left out. This is a complete, normal sentence.|Hier fehlt nichts. Das ist ein ganzer, normaler Satz."],
+  y:["Who is it about?|Um wen geht es?",{table:[["one person|eine Person",""],["[[أَنَا]]","I|ich"],["[[أَنْتَ]]","you, to a man|du, zu einem Mann"],["[[أَنْتِ]]","you, to a woman|du, zu einer Frau"],["[[هُوَ]]","he|er"],["[[هِيَ]]","she|sie"]]},{table:[["several people|mehrere Personen",""],["[[نَحْنُ]]","we|wir"],["[[هُمْ]]","they|sie"]]},"أَنْتَ and أَنْتِ look the same without vowel signs. You hear the difference at the end.|أَنْتَ und أَنْتِ sehen ohne Vokalzeichen gleich aus. Den Unterschied hörst du am Ende."],
+  w:["From and in|Aus und in",{pair:[["Where from?|Woher?","أَنَا [[مِنْ]] عَمَّان.","I am from Amman.|Ich bin aus Amman."],["Where?|Wo?","أَنَا [[فِي]] عَمَّان.","I am in Amman.|Ich bin in Amman."]]}],
+  bridge:["What is different from your language|Was anders ist als in deiner Sprache","English always needs “am, is, are”. If you feel that a word is missing, the Arabic sentence is probably right.|Deutsch braucht immer „bin, bist, ist“. Wenn du das Gefühl hast, dass ein Wort fehlt, ist der arabische Satz wahrscheinlich richtig."]},
+ errors:{
+  ord:['n',"The person comes first.|Zuerst kommt die Person.","A simple sentence starts with the person and goes on with the information.|Ein einfacher Satz beginnt mit der Person, dann folgt die Aussage.","هُوَ طَبِيب.","He is a doctor.|Er ist Arzt."],
+  extra:['n',"There is a word too many.|Ein Wort ist zu viel.","Arabic has no word for “am, is, are” here.|Für „bin, bist, ist“ steht hier kein Wort.","هِيَ طَالِبَة.","She is a student.|Sie ist Studentin."],
+  who:['y',"That is another person.|Das ist eine andere Person.","Look at who the sentence is about: man or woman, one or several.|Schau, um wen es geht: Mann oder Frau, eine Person oder mehrere.","هُمْ مِنْ لَنْدَن.","They are from London.|Sie sind aus London."],
+  prep:['w',"from and in are mixed up.|„Aus“ und „in“ sind vertauscht.","مِنْ is “from”, فِي is “in”.|مِنْ heißt „aus“, فِي heißt „in“.","أَنَا مِنْ بَرْلِين.","I am from Berlin.|Ich bin aus Berlin."]},
+ q:[
+ ['o','n','d',1,'school',"أَنَا طَالِبٌ مِنْ لَنْدَن.","","I am a student from London.|Ich bin Student aus London."],
+ ['m','n','d',1,'work',"What does this sentence mean?|Was bedeutet dieser Satz?",["I am an engineer.|Ich bin Ingenieur.","Are you an engineer?|Bist du Ingenieur?","The engineer is here.|Der Ingenieur ist hier."],"",{p:"أَنَا مُهَنْدِس."}],
+ ['g','y','b',1,'school',"___ مُعَلِّمَة.",'هِيَ','',"She is a teacher.|Sie ist Lehrerin.",{cue:'هُوَ / هِيَ',bad:{'هُوَ':'who'}}],
+ ['m','n','c',1,'school',"Which English word has no partner in Arabic?|Welches deutsche Wort hat im Arabischen keinen Partner?",["am|bin","I|ich","Lina|Lina"],"",{dim:'r',p:"أَنَا لِينَا.",tr:"I am Lina.|Ich bin Lina."}],
+ ['m','n','p',1,'school',"Which sentence is right?|Welcher Satz ist richtig?",["هِيَ طَالِبَة.","طَالِبَة هِيَ مِنْ.","هِيَ فِي طَالِبَة."],"",{tr:"She is a student.|Sie ist Studentin.",bad:{1:'ord',2:'extra'}}],
+ ['f','n','p',2,'work',"أَنَا فِي مُهَنْدِس.","أَنَا مُهَنْدِس.","","I am an engineer.|Ich bin Ingenieur.",{bad:[["في",'extra']]}],
+ ['k','n','pr',2,'work',"Say: Karim is a student.|Sage: Karim ist Student.","كَرِيم / طَالِب","كَرِيم طَالِب.","","Karim is a student.|Karim ist Student.",{alt:"كَرِيمٌ طَالِب.",bad:[["^طالب",'ord'],["هو",'extra']]}],
+ ['m','y','p',1,'friends','',["أَنْتِ","أَنْتَ","هِيَ"],"أَنْتِ is said to a woman.|أَنْتِ sagt man zu einer Frau.",{p:"لِينَا، هَلْ ___ مِنْ بَرْلِين؟",tr:"Lina, are you from Berlin?|Lina, bist du aus Berlin?",bad:{1:'who',2:'who'}}],
+ ['m','y','pr',1,'friends','',["أَنْتَ","أَنْتِ","هُوَ"],"أَنْتَ is said to a man.|أَنْتَ sagt man zu einem Mann.",{p:"دَانِيَال، هَلْ ___ مُهَنْدِس؟",tr:"Daniel, are you an engineer?|Daniel, bist du Ingenieur?",bad:{1:'who',2:'who'}}],
+ ['g','y','p',1,'family',"كَرِيمٌ وَسَلْمَى وَنُور؟ ___ مِنْ إِرْبِد.",'هُمْ','',"Karim, Salma and Nour? They are from Irbid.|Karim, Salma und Nour? Sie sind aus Irbid.",{cue:'هُوَ / هُمْ / نَحْنُ',bad:{'هُوَ':'who','نَحْنُ':'who'}}],
+ ['c','y','pr',2,'school',"Say it about yourself and your friends: we.|Sag es über dich und deine Freunde: wir.","هُمْ فِي الصَّفّ.","نَحْنُ فِي الصَّفّ.","","We are in the classroom.|Wir sind im Klassenzimmer.",{bad:[["هم",'who']]}],
+ ['g','w','p',1,'city',"أَنَا ___ أَلْمَانِيَا، وَأَنَا الآنَ فِي عَمَّان.",'مِنْ','',"I am from Germany and now I am in Amman.|Ich bin aus Deutschland und bin jetzt in Amman.",{cue:'مِنْ / فِي',bad:{'فِي':'prep'}}],
+ ['g','w','pr',1,'home',"أَيْنَ أُمِّي؟ هِيَ ___ البَيْت.",'فِي','',"Where is my mother? She is at home.|Wo ist meine Mutter? Sie ist zu Hause.",{cue:'مِنْ / فِي',bad:{'مِنْ':'prep'}}],
+ ['o','w n','i',2,'city',"نَحْنُ الآنَ فِي مَدِينَةِ عَمَّان.","","We are now in the city of Amman.|Wir sind jetzt in der Stadt Amman.",{alt:"الآنَ نَحْنُ فِي مَدِينَةِ عَمَّان."}],
+ ['k','w y','i',2,'work',"Say: She is from London.|Sage: Sie ist aus London.","… / مِنْ / لَنْدَن","هِيَ مِنْ لَنْدَن.","","She is from London.|Sie ist aus London.",{bad:[["هو",'who'],["في",'prep']]}],
+ ['g','y','i',2,'family',"هٰذَا أَبِي. ___ طَبِيب.",'هُوَ','',"This is my father. He is a doctor.|Das ist mein Vater. Er ist Arzt.",{cue:'هُوَ / هِيَ',bad:{'هِيَ':'who'}}],
+ ['w','n','w',2,'first day',"Introduce yourself and one other person: who and from where?|Stell dich und eine andere Person vor: Wer und woher?","أَنَا لِينَا. أَنَا مِنْ بَرْلِين. وَهِيَ سَلْمَى. هِيَ طَالِبَة.",{re:B+"و?(انا|انت|هو|هي|نحن|هم) (?!فعل)\\p{L}+",words:['أَنَا','هُوَ','هِيَ','مِنْ','طَالِب / طَالِبَة']}],
+ ['m','n','Tb',1,'travel',"Which sentence is right?|Welcher Satz ist richtig?",["أَنَا فِي المَطَار.","أَنَا المَطَار فِي.","فِي أَنَا المَطَار."],"",{tr:"I am at the airport.|Ich bin am Flughafen.",bad:{1:'ord',2:'ord'}}],
+ ['g','y','Tb',1,'music',"فَيْرُوز؟ ___ مُغَنِّيَةٌ مِنْ لُبْنَان.",'هِيَ','',"Fairuz? She is a singer from Lebanon.|Fairuz? Sie ist eine Sängerin aus dem Libanon.",{cue:'هُوَ / هِيَ',bad:{'هُوَ':'who'}}],
+ ['g','w','Tb',1,'travel',"أَنَا سَائِحٌ ___ كَنَدَا.",'مِنْ','',"I am a tourist from Canada.|Ich bin Tourist aus Kanada.",{cue:'مِنْ / فِي',bad:{'فِي':'prep'}}],
+ ['c','y','Ta',2,'sports',"Say it about several people: they.|Sag es über mehrere Personen: sie.","هُوَ فِي المَلْعَب.","هُمْ فِي المَلْعَب.","","They are at the sports field.|Sie sind auf dem Sportplatz.",{bad:[["هو",'who']]}],
+ ['f','n','Ta',2,'music',"هُوَ مِنْ مُغَنٍّ.","هُوَ مُغَنٍّ.","","He is a singer.|Er ist Sänger.",{bad:[["من",'extra']]}],
+ ['k','n w','Tt',2,'neighbors',"Say: The neighbor is from Syria.|Sage: Der Nachbar ist aus Syrien.","الجَارُ / … / سُورِيَا","الجَارُ مِنْ سُورِيَا.","","The neighbor is from Syria.|Der Nachbar ist aus Syrien.",{bad:[["هو",'extra'],["في",'prep']]}],
+ ['m','y','Tt',2,'neighbors','',["أَنْتِ","أَنْتَ"],"أَنْتِ is said to a woman.|أَنْتِ sagt man zu einer Frau.",{s:"You ask your new neighbor, a woman: Are ___ from here?|Du fragst deine neue Nachbarin: Bist ___ von hier?",tr:"you (to a woman)|du (zu einer Frau)",late:1,bad:{1:'who'}}],
+ ['w','n','Tp',2,'neighbors',"New neighbors ask about you and your family. Write three sentences.|Neue Nachbarn fragen nach dir und deiner Familie. Schreibe drei Sätze.","أَنَا دَانِيَال. أَنَا مُهَنْدِسٌ مِنْ لَنْدَن. وَهٰذِهِ أُمِّي. هِيَ طَبِيبَة.",{re:B+"و?(انا|انت|هو|هي|نحن|هم) \\p{L}+",words:['أَنَا','نَحْنُ','مِنْ','فِي']}]
+ ]});
 
 /* ---------- a1-2: masculine and feminine ---------- */
 U('A1',1,{focus:'form',core:['d'],minutes:12,about:"Every noun is masculine or feminine, and هٰذَا or هٰذِهِ follows it.|Jedes Nomen ist männlich oder weiblich, und هٰذَا oder هٰذِهِ richtet sich danach.",
@@ -54,5 +102,290 @@ U('A1',1,{focus:'form',core:['d'],minutes:12,about:"Every noun is masculine or f
  ['k','d','Tt',2,'neighbors',"Point at your neighbour’s daughter: This is a girl.|Zeig auf die Tochter der Nachbarn: Das ist ein Mädchen.","… / بِنْت","هٰذِهِ بِنْت.","","This is a girl.|Das ist ein Mädchen.",{bad:[["هذا",'fem']]}],
  ['f','p','Tt',2,'neighbors',"جَارَتِي مُهَنْدِس.","جَارَتِي مُهَنْدِسَة.","","My neighbour (a woman) is an engineer.|Meine Nachbarin ist Ingenieurin.",{bad:[["مهندس$",'nota']]}],
  ['w','d','Tp',2,'neighbors',"Show a neighbour round your street: write three sentences with هٰذَا or هٰذِهِ.|Zeig einer Nachbarin deine Straße: Schreibe drei Sätze mit هٰذَا oder هٰذِهِ.","هٰذَا بَيْت. هٰذِهِ سَيَّارَة. وَهٰذِهِ مَدْرَسَة.",{re:"(?<!\\p{L})و?هذه (\\p{L}+ة|\\p{L}+تي|امي|ام|بنت|شمس)(?!\\p{L})|(?<!\\p{L})و?هذا (?!\\p{L}*ة(?!\\p{L}))\\p{L}+",words:['هٰذَا','هٰذِهِ','بَيْت','شَارِع','سَيَّارَة','مَدْرَسَة']}]
+ ]});
+
+/* ---------- a1-3: the article ---------- */
+U('A1',2,{focus:'form',core:['a'],minutes:12,about:"“A key” and “the key”: ال is written onto the word and is the same for every noun.|„Ein Schlüssel“ und „der Schlüssel“: ال wird an das Wort geschrieben und ist für jedes Nomen gleich.",
+ skills:{
+  a:["With ال or without|Mit ال oder ohne",'rc',"Without ال: “a key”. With ال: “the key”. ال is always written onto the noun.|Ohne ال: „ein Schlüssel“. Mit ال: „der Schlüssel“. ال wird immer an das Nomen geschrieben."],
+  s:["Do you hear the l?|Hörst du das l?",'r',"Before sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) you do not hear the l; the next letter is doubled. Before all others you hear it. You always write it.|Vor Sonnenbuchstaben (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) hörst du kein l; der nächste Buchstabe wird doppelt gesprochen. Vor allen anderen hörst du es. Geschrieben wird es immer."],
+  k:["The key of the house|Der Schlüssel des Hauses",'rc',"Two nouns together: only the second one takes ال. مِفْتَاحُ البَيْت.|Zwei Nomen zusammen: Nur das zweite bekommt ال. مِفْتَاحُ البَيْت."]},
+ cards:{
+  need:["Why do you need this?|Wozu brauchst du das?","You are looking for something. “A key” could be any key, “the key” is the one you both know.|Du suchst etwas. „Ein Schlüssel“ kann jeder sein, „der Schlüssel“ ist der, den ihr beide kennt."],
+  context:["Where is the key?|Wo ist der Schlüssel?",{ex:[["هٰذَا مِفْتَاح.","This is a key.|Das ist ein Schlüssel."],["أَيْنَ [[ال]]مِفْتَاح؟","Where is the key?|Wo ist der Schlüssel?"],["هٰذِهِ حَقِيبَة.","This is a bag.|Das ist eine Tasche."],["[[ال]]حَقِيبَةُ تَحْتَ [[ال]]كُرْسِيّ.","The bag is under the chair.|Die Tasche ist unter dem Stuhl."]]},"What do words with “the” have at the front?|Was steht bei Wörtern mit „der, die, das“ vorn?"],
+  a:["One article for everything|Ein Artikel für alles",{table:[["a …|ein …","the …|der, die, das …",""],["كِتَاب","[[ال]]كِتَاب","book|Buch"],["طَاوِلَة","[[ال]]طَّاوِلَة","table|Tisch"],["قِطَّة","[[ال]]قِطَّة","cat|Katze"]]},"Masculine or feminine, one or many: ال never changes.|Männlich oder weiblich, eins oder viele: ال ändert sich nie."],
+  s:["Sun and moon|Sonne und Mond",{pair:[["Moon letter: you hear l|Mondbuchstabe: Man hört l","[[الْق]]َمَر","the moon: al-qamar|der Mond: al-qamar"],["Sun letter: no l|Sonnenbuchstabe: kein l","[[الشَّ]]مْس","the sun: ash-shams|die Sonne: asch-schams"]]},"Sun letters are all spoken at the front of the mouth, where the l is made too. That is why the two melt together.|Sonnenbuchstaben spricht man vorn im Mund, wo auch das l entsteht. Deshalb verschmelzen beide."],
+  k:["Only one ال|Nur ein ال",{ex:[["مِفْتَاحُ [[ال]]بَيْت","the key of the house|der Schlüssel des Hauses"],["بَابُ [[ال]]غُرْفَة","the door of the room|die Tür des Zimmers"]]},"The first word is already clear, because the second one says whose it is.|Das erste Wort ist schon bestimmt, weil das zweite sagt, wozu es gehört."],
+  bridge:["What is different from your language|Was anders ist als in deiner Sprache","Arabic has a word for “the” but none for “a”: a noun without ال already means “a …”.|Im Deutschen gibt es der, die, das, den, dem. Arabisch hat nur ال. Und „ein“ hat gar kein eigenes Wort."]},
+ errors:{
+  noal:['a',"ال is missing.|ال fehlt.","You both know which thing is meant, so the noun takes ال.|Ihr wisst beide, was gemeint ist, deshalb bekommt das Nomen ال.","أَيْنَ المِفْتَاح؟","Where is the key?|Wo ist der Schlüssel?"],
+  al:['a',"ال is too much here.|ال ist hier zu viel.","The thing is new, any one of its kind, so it has no ال.|Das Ding ist neu, irgendeines von vielen, deshalb steht kein ال.","هٰذَا مِفْتَاح.","This is a key.|Das ist ein Schlüssel."],
+  snd:['s',"Look at the letter after ال.|Schau auf den Buchstaben nach ال.","If it is spoken at the front of the mouth, like s, t, n or r, the l disappears.|Wird er vorn im Mund gesprochen, wie s, t, n oder r, fällt das l weg.","السَّيَّارَة","the car: as-sayyara|das Auto: as-sayyara"],
+  two:['k',"One ال is too many.|Ein ال ist zu viel.","The first noun has no ال, only the second.|Das erste Nomen hat kein ال, nur das zweite.","بَابُ البَيْت","the door of the house|die Tür des Hauses"]},
+ q:[
+ ['g','a','d',1,'home',"هٰذَا بَاب. ___ كَبِير.",'البَابُ','',"This is a door. The door is big.|Das ist eine Tür. Die Tür ist groß.",{cue:'بَاب',alt:'البَاب',bad:{'بَاب':'noal'}}],
+ ['m','a','d',1,'home','',["كِتَاب","الكِتَاب"],"",{p:"هٰذَا ___.",tr:"This is a book.|Das ist ein Buch.",bad:{1:'al'}}],
+ ['m','a','b',1,'city',"What does this word mean?|Was bedeutet dieses Wort?",["the car|das Auto","a car|ein Auto","my car|mein Auto"],"",{p:"السَّيَّارَة"}],
+ ['m','a','c',1,'home',"What does ال do?|Was macht ال?",["It says “the”.|Es heißt „der, die, das“.","It asks a question.|Es stellt eine Frage.","It makes the word feminine.|Es macht das Wort weiblich."],"",{dim:'r',p:"هٰذِهِ قِطَّة. القِطَّةُ تَحْتَ الكُرْسِيّ.",tr:"This is a cat. The cat is under the chair.|Das ist eine Katze. Die Katze ist unter dem Stuhl."}],
+ ['g','a','p',1,'home',"أَيْنَ ___؟",'القَلَم','',"Where is the pen?|Wo ist der Stift?",{cue:'قَلَم',bad:{'قَلَم':'noal'}}],
+ ['f','a','p',2,'home',"الكِتَابُ عَلَى طَاوِلَة.","الكِتَابُ عَلَى الطَّاوِلَة.","You know which table, so it takes ال.|Man weiß, welcher Tisch gemeint ist, deshalb steht ال.","The book is on the table.|Das Buch ist auf dem Tisch.",{bad:[["على طاولة",'noal']]}],
+ ['c','a','pr',2,'work',"Now you both know it. Say “the bag”.|Jetzt kennt ihr sie beide. Sage „die Tasche“.","حَقِيبَةٌ جَمِيلَة.","الحَقِيبَةُ جَمِيلَة.","","The bag is beautiful.|Die Tasche ist schön.",{bad:[["^حقيبة",'noal']]}],
+ ['m','s','p',1,'home',"In which word do you not hear the l?|In welchem Wort hörst du das l nicht?",["السَّيَّارَة","البَيْت","القَمَر"],"",{tr:"the car, the house, the moon|das Auto, das Haus, der Mond",bad:{1:'snd',2:'snd'}}],
+ ['m','s','pr',1,'home',"In which word do you hear the l?|In welchem Wort hörst du das l?",["الكِتَاب","الشَّمْس","الطَّاوِلَة"],"",{tr:"the book, the sun, the table|das Buch, die Sonne, der Tisch",bad:{1:'snd',2:'snd'}}],
+ ['m','s','p',2,'food',"How do you say “the apple”: التُّفَّاحَة?|Wie spricht man „der Apfel“: التُّفَّاحَة?",["at-tuffaha|at-tuffaha","al-tuffaha|al-tuffaha","tuffaha|tuffaha"],"",{bad:{1:'snd',2:'noal'}}],
+ ['m','k','p',1,'home',"Which one means “the key of the house”?|Was heißt „der Schlüssel des Hauses“?",["مِفْتَاحُ البَيْت","المِفْتَاحُ البَيْت","المِفْتَاحُ بَيْت"],"",{bad:{1:'two',2:'two'}}],
+ ['f','k','pr',2,'city',"أَيْنَ المِفْتَاحُ السَّيَّارَة؟","أَيْنَ مِفْتَاحُ السَّيَّارَة؟","","Where is the car key?|Wo ist der Autoschlüssel?",{bad:[["المفتاح",'two']]}],
+ ['o','k','i',2,'home',"مِفْتَاحُ الغُرْفَةِ عَلَى الكُرْسِيّ.","","The key of the room is on the chair.|Der Schlüssel des Zimmers ist auf dem Stuhl.",{alt:"عَلَى الكُرْسِيِّ مِفْتَاحُ الغُرْفَة."}],
+ ['g','a','i',2,'food',"فِي الحَقِيبَةِ تُفَّاحَة. ___ لِلْبِنْت.",'التُّفَّاحَةُ','',"There is an apple in the bag. The apple is for the girl.|In der Tasche ist ein Apfel. Der Apfel ist für das Mädchen.",{cue:'تُفَّاحَة',bad:{'تُفَّاحَة':'noal'}}],
+ ['k','a','i',2,'home',"Say: The cat is in the bag.|Sage: Die Katze ist in der Tasche.","قِطَّة / فِي / حَقِيبَة","القِطَّةُ فِي الحَقِيبَة.","","The cat is in the bag.|Die Katze ist in der Tasche.",{bad:[["^قطة|في حقيبة",'noal']]}],
+ ['w','a','w',2,'my things',"Where are your things? Write three sentences with ال.|Wo sind deine Sachen? Schreibe drei Sätze mit ال.","الكِتَابُ عَلَى الطَّاوِلَة. المِفْتَاحُ فِي الحَقِيبَة. وَالقِطَّةُ تَحْتَ الكُرْسِيّ.",{re:B+"و?ال\\p{L}{2,}",words:['المِفْتَاح','الكِتَاب','عَلَى','فِي','تَحْتَ']}],
+ ['g','a','Tb',1,'travel',"أَيْنَ ___؟",'الفُنْدُق','',"Where is the hotel?|Wo ist das Hotel?",{cue:'فُنْدُق',bad:{'فُنْدُق':'noal'}}],
+ ['m','s','Tb',1,'sports',"In which word do you not hear the l?|In welchem Wort hörst du das l nicht?",["الرِّيَاضَة","المَلْعَب","الكُرَة"],"",{tr:"sport, the field, the ball|Sport, der Platz, der Ball",bad:{1:'snd',2:'snd'}}],
+ ['m','k','Tb',1,'travel',"Which one means “the door of the hotel”?|Was heißt „die Tür des Hotels“?",["بَابُ الفُنْدُق","البَابُ الفُنْدُق","البَابُ فُنْدُق"],"",{bad:{1:'two',2:'two'}}],
+ ['f','a','Ta',2,'music',"هٰذَا العُود. العُودُ جَمِيل.","هٰذَا عُود. العُودُ جَمِيل.","","This is an oud. The oud is beautiful.|Das ist eine Oud. Die Oud ist schön.",{bad:[["هذا العود",'al']]}],
+ ['c','k','Ta',2,'sports',"Put both words together: the ball of the girl.|Verbinde beide Wörter: der Ball des Mädchens.","الكُرَة / البِنْت","كُرَةُ البِنْت","","the girl’s ball|der Ball des Mädchens",{bad:[["الكرة",'two']]}],
+ ['k','a','Tt',2,'neighbors',"Say: The neighbor is in the house.|Sage: Der Nachbar ist im Haus.","جَار / فِي / بَيْت","الجَارُ فِي البَيْت.","","The neighbor is in the house.|Der Nachbar ist im Haus.",{bad:[["^جار|في بيت",'noal']]}],
+ ['g','a','Tt',2,'neighbors',"عِنْدَ الجِيرَانِ كَلْب. ___ صَغِير.",'الكَلْبُ','',"The neighbors have a dog. The dog is small.|Die Nachbarn haben einen Hund. Der Hund ist klein.",{cue:'كَلْب',bad:{'كَلْب':'noal'}}],
+ ['w','a','Tp',2,'neighbors',"Your neighbor waters your plants. Write where three things in your flat are.|Dein Nachbar gießt deine Pflanzen. Schreibe, wo drei Dinge in deiner Wohnung sind.","المِفْتَاحُ تَحْتَ البَاب. المَاءُ فِي المَطْبَخ. وَالكُرْسِيُّ أَمَامَ الشُّبَّاك.",{re:B+"و?ال\\p{L}{2,}",words:['المِفْتَاح','المَطْبَخ','أَمَامَ','تَحْتَ']}]
+ ]});
+
+/* ---------- a1-4: my, your, his, her ---------- */
+U('A1',3,{focus:'form',core:['p'],minutes:12,about:"“My house” is one word in Arabic: the ending says whose it is.|„Mein Haus“ ist auf Arabisch ein Wort: Die Endung sagt, wem es gehört.",
+ skills:{
+  p:["The endings|Die Endungen",'rc',"The ending says whose it is: ـِي my, ـكَ your (man), ـكِ your (woman), ـهُ his, ـهَا her, ـنَا our, ـكُمْ your (several). The noun never has ال then.|Die Endung sagt, wem es gehört: ـِي mein, ـكَ dein (Mann), ـكِ dein (Frau), ـهُ sein, ـهَا ihr, ـنَا unser, ـكُمْ euer. Das Nomen hat dann nie ال."],
+  t:["ة becomes ت|Aus ة wird ت",'c',"Before an ending ة opens into ت: عَائِلَة, but عَائِلَتِي.|Vor einer Endung wird ة zu ت: عَائِلَة, aber عَائِلَتِي."],
+  f:["Father and brother|Vater und Bruder",'c',"أَب and أَخ get a long ـُو: أَبُوكَ, أَخُوهَا. Only “my” stays short: أَبِي, أَخِي.|أَب und أَخ bekommen ein langes ـُو: أَبُوكَ, أَخُوهَا. Nur „mein“ bleibt kurz: أَبِي, أَخِي."]},
+ cards:{
+  need:["Why do you need this?|Wozu brauchst du das?","You show photos of your family and ask about others: my mother, your brother, her name.|Du zeigst Fotos deiner Familie und fragst nach anderen: meine Mutter, dein Bruder, ihr Name."],
+  context:["Karim’s family|Karims Familie",{ex:[["هٰذِهِ أُمّ[[ِي]].","This is my mother.|Das ist meine Mutter."],["اِسْمُ[[هَا]] مَرْيَم.","Her name is Maryam.|Sie heißt Maryam."],["هَلْ هٰذَا بَيْتُ[[كُمْ]]؟","Is this your house?|Ist das euer Haus?"],["نَعَم، هٰذَا بَيْتُ[[نَا]].","Yes, this is our house.|Ja, das ist unser Haus."]]},"Where does Arabic put “my, her, your, our”?|Wo stehen im Arabischen „mein, ihr, euer, unser“?"],
+  p:["The ending shows the owner|Die Endung zeigt, wem es gehört",{table:[["",""],["بَيْت[[ِي]]","my|mein"],["بَيْتُ[[كَ]]","your, to a man|dein, zu einem Mann"],["بَيْتُ[[كِ]]","your, to a woman|dein, zu einer Frau"],["بَيْتُ[[هُ]]","his|sein"],["بَيْتُ[[هَا]]","her|ihr"],["بَيْتُ[[نَا]]","our|unser"],["بَيْتُ[[كُمْ]]","your, several people|euer"]]},"بَيْتِي already means “my house”, a definite one. So ال is never added.|بَيْتِي heißt schon „mein Haus“, ein ganz bestimmtes. Deshalb kommt nie ال dazu."],
+  t:["ة opens up|ة öffnet sich",{table:[["alone|allein","with an ending|mit Endung"],["عَائِلَ[[ة]]","عَائِلَ[[ت]]ِي"],["سَيَّارَ[[ة]]","سَيَّارَ[[ت]]ُهَا"],["غُرْفَ[[ة]]","غُرْفَ[[ت]]ُنَا"]]}],
+  f:["Two short words get longer|Zwei kurze Wörter werden länger",{table:[["",""],["أَبِي","my father|mein Vater"],["أَب[[ُو]]كَ","your father|dein Vater"],["أَخِي","my brother|mein Bruder"],["أَخ[[ُو]]هَا","her brother|ihr Bruder"]]}],
+  bridge:["What is different from your language|Was anders ist als in deiner Sprache","English says “your” to everybody. Arabic asks: am I talking to a man, a woman or several people?|Im Deutschen ändert sich „mein“ mit dem Ding: mein Haus, meine Tasche. Im Arabischen bleibt die Endung gleich, egal ob das Ding männlich oder weiblich ist."]},
+ errors:{
+  own:['p',"That ending belongs to someone else.|Diese Endung gehört zu jemand anderem.","Ask yourself who the owner is: I, you, he, she, we?|Frag dich, wem es gehört: mir, dir, ihm, ihr, uns?","هٰذَا كِتَابُهَا.","This is her book.|Das ist ihr Buch."],
+  al:['p',"ال and an ending do not go together.|ال und Endung passen nicht zusammen.","The ending already makes the noun definite.|Die Endung macht das Nomen schon bestimmt.","هٰذَا بَيْتِي.","This is my house.|Das ist mein Haus."],
+  tm:['t',"ة cannot stay before an ending.|ة kann vor einer Endung nicht bleiben.","ة only stands at the end of a word. Before an ending it becomes ت.|ة steht nur am Wortende. Vor einer Endung wird es zu ت.","هٰذِهِ سَيَّارَتِي.","This is my car.|Das ist mein Auto."],
+  lng:['f',"The long ـُو is missing.|Das lange ـُو fehlt.","أَب and أَخ take ـُو before every ending except “my”.|أَب und أَخ bekommen ـُو vor jeder Endung außer „mein“.","أَيْنَ أَبُوكَ؟","Where is your father?|Wo ist dein Vater?"]},
+ q:[
+ ['g','p','d',1,'home',"أَنَا كَرِيم، وَهٰذَا ___.",'بَيْتِي','',"I am Karim and this is my house.|Ich bin Karim, und das ist mein Haus.",{cue:'بَيْت',bad:{'البَيْتِي':'al','بَيْتُهُ':'own'}}],
+ ['m','p','d',1,'family','',["اِسْمُهَا","اِسْمُهُ","اِسْمِي"],"",{p:"هٰذِهِ أُخْتِي. ___ نُور.",tr:"This is my sister. Her name is Nour.|Das ist meine Schwester. Sie heißt Nour.",bad:{1:'own',2:'own'}}],
+ ['g','p','b',1,'family',"هٰذَا أَخِي. ___ سَامِي.",'اِسْمُهُ','',"This is my brother. His name is Sami.|Das ist mein Bruder. Er heißt Sami.",{cue:'اِسْمُهُ / اِسْمُهَا',bad:{'اِسْمُهَا':'own'}}],
+ ['m','p','c',1,'home',"Where is the word for “my”?|Wo steckt das Wort für „mein“?",["at the end of the noun|am Ende des Nomens","in front of the noun|vor dem Nomen","in هٰذَا|in هٰذَا"],"",{dim:'r',p:"هٰذَا كِتَاب. هٰذَا كِتَابِي.",tr:"This is a book. This is my book.|Das ist ein Buch. Das ist mein Buch."}],
+ ['m','p','p',1,'friends','',["كَلْبُكِ","كَلْبُكَ","كَلْبُهُ"],"To a woman the ending is ـكِ.|Zu einer Frau heißt die Endung ـكِ.",{p:"يَا لِينَا، هَلْ هٰذَا ___؟",tr:"Lina, is this your dog?|Lina, ist das dein Hund?",bad:{1:'own',2:'own'}}],
+ ['c','p','p',2,'home',"Now it belongs to all of us: our.|Jetzt gehört es uns allen: unser.","هٰذَا بَيْتِي.","هٰذَا بَيْتُنَا.","","This is our house.|Das ist unser Haus.",{bad:[["البيت",'al'],["بيتي",'own']]}],
+ ['f','p','pr',2,'work',"أَيْنَ المَكْتَبُكَ؟","أَيْنَ مَكْتَبُكَ؟","","Where is your office?|Wo ist dein Büro?",{bad:[["المكتبك",'al']]}],
+ ['m','p','pr',1,'school',"What does this mean?|Was bedeutet das?",["his book|sein Buch","her book|ihr Buch","your book|dein Buch"],"",{p:"كِتَابُهُ",bad:{1:'own',2:'own'}}],
+ ['g','t','p',1,'family',"هٰذِهِ ___.",'عَائِلَتِي','',"This is my family.|Das ist meine Familie.",{cue:'عَائِلَة',bad:{'عَائِلَةِي':'tm','عَائِلَة':'own'}}],
+ ['c','t','p',2,'city',"It belongs to her: her car.|Es gehört ihr: ihr Auto.","سَيَّارَة","سَيَّارَتُهَا","","her car|ihr Auto",{bad:[["ةها",'tm'],["ته$",'own']]}],
+ ['f','t','pr',2,'home',"غُرْفَةُنَا كَبِيرَة.","غُرْفَتُنَا كَبِيرَة.","","Our room is big.|Unser Zimmer ist groß.",{bad:[["ةنا",'tm']]}],
+ ['g','f','p',1,'family',"يَا دَانِيَال، أَيْنَ ___؟",'أَبُوكَ','',"Daniel, where is your father?|Daniel, wo ist dein Vater?",{cue:'أَب',bad:{'أَبُكَ':'lng','أَبِي':'own'}}],
+ ['m','f','pr',2,'family','',["أَخُوهَا","أَخُهَا","أَخِي"],"",{p:"سَلْمَى عِنْدَهَا أَخ. ___ كَرِيم.",tr:"Salma has a brother. Her brother is Karim.|Salma hat einen Bruder. Ihr Bruder ist Karim.",bad:{1:'lng',2:'own'}}],
+ ['g','p t','i',2,'food',"هٰذِهِ لِينَا، وَهٰذِهِ ___.",'قَهْوَتُهَا','',"This is Lina and this is her coffee.|Das ist Lina, und das ist ihr Kaffee.",{cue:'قَهْوَة',bad:{'قَهْوَةُهَا':'tm','قَهْوَتِي':'own'}}],
+ ['f','f','i',2,'family',"أَبُهَا طَبِيب.","أَبُوهَا طَبِيب.","","Her father is a doctor.|Ihr Vater ist Arzt.",{bad:[["ابها",'lng']]}],
+ ['o','p','i',2,'work',"هَلْ عَمَلُكُمْ فِي المُسْتَشْفَى؟","","Is your work at the hospital?|Ist eure Arbeit im Krankenhaus?"],
+ ['w','p','w',2,'family photo',"Show a photo of your family. Write three sentences: my, his, her.|Zeig ein Foto deiner Familie. Schreibe drei Sätze: mein, sein, ihr.","هٰذِهِ أُمِّي. اِسْمُهَا مَرْيَم. وَهٰذَا أَخِي. اِسْمُهُ سَامِي.",{re:B+"و?(اسم(ي|ه|ها|نا|هم)|بيت(ي|ه|ها|نا|هم)|ام(ي|ه|ها|نا)|اب(ي|وه|وها|ونا)|اخ(ي|وه|وها|ونا|تي|ته|تها|تنا)|(?!ال)\\p{L}{2,}(تي|ته|تها|تنا|ها|نا))"+E,words:['أُمِّي','أَبِي','أَخِي','أُخْتِي','اِسْمُهُ','اِسْمُهَا']}],
+ ['g','p','Tb',1,'travel',"نَحْنُ سُيَّاح. هٰذَا ___.",'فُنْدُقُنَا','',"We are tourists. This is our hotel.|Wir sind Touristen. Das ist unser Hotel.",{cue:'فُنْدُق',bad:{'الفُنْدُقُنَا':'al','فُنْدُقِي':'own'}}],
+ ['g','t','Tb',1,'travel',"أَيْنَ ___؟",'حَقِيبَتِي','',"Where is my suitcase?|Wo ist mein Koffer?",{cue:'حَقِيبَة',bad:{'حَقِيبَةِي':'tm','حَقِيبَة':'own'}}],
+ ['m','f','Tb',1,'music','',["أَخُوكَ","أَخُكَ","الأَخُوكَ"],"",{p:"هَلْ ___ مُغَنٍّ؟",tr:"Is your brother a singer?|Ist dein Bruder Sänger?",bad:{1:'lng',2:'al'}}],
+ ['f','p','Ta',2,'music',"هٰذَا العُودِي.","هٰذَا عُودِي.","","This is my oud.|Das ist meine Oud.",{bad:[["العودي",'al']]}],
+ ['c','t','Ta',2,'sports',"It belongs to him: his ball.|Er gehört ihm: sein Ball.","كُرَة","كُرَتُهُ","","his ball|sein Ball",{bad:[["ةه",'tm'],["ها$",'own']]}],
+ ['k','p t','Tt',2,'neighbors',"Your neighbor, a man, has a car. Ask: Is this your car?|Dein Nachbar hat ein Auto. Frag: Ist das dein Auto?","هَلْ / هٰذِهِ / سَيَّارَة","هَلْ هٰذِهِ سَيَّارَتُكَ؟","","Is this your car?|Ist das dein Auto?",{bad:[["ةك",'tm'],["السيارتك",'al'],["تي|ته",'own']]}],
+ ['g','f','Tt',2,'neighbors',"جَارَتِي سَلْمَى مِنْ إِرْبِد. ___ مُهَنْدِس.",'أَبُوهَا','',"My neighbor Salma is from Irbid. Her father is an engineer.|Meine Nachbarin Salma ist aus Irbid. Ihr Vater ist Ingenieur.",{cue:'أَب',bad:{'أَبُهَا':'lng','أَبِي':'own','أَبُوهُ':'own'}}],
+ ['w','p','Tp',2,'neighbors',"Tell a neighbor about your home and your family in three sentences.|Erzähl einer Nachbarin in drei Sätzen von deiner Wohnung und deiner Familie.","هٰذَا بَيْتِي. عَائِلَتِي فِي بَرْلِين. وَأَخِي اسْمُهُ سَامِي.",{re:B+"و?(اسم(ي|ه|ها|نا|هم)|بيت(ي|ه|ها|نا|هم)|ام(ي|ه|ها|نا)|اب(ي|وه|وها|ونا)|اخ(ي|وه|وها|ونا|تي|ته|تها|تنا)|(?!ال)\\p{L}{2,}(تي|ته|تها|تنا|ها|نا))"+E,words:['بَيْتِي','عَائِلَتِي','شَقَّتِي','اِسْمُهَا']}]
+ ]});
+
+/* ---------- a1-5: to have, and numbers ---------- */
+const HAVE=B+"و?(ليس )?عند(ي|ك|ه|ها|نا|كم|هم)"+E;
+U('A1',4,{focus:'function',core:['h'],minutes:12,about:"Arabic has no verb “to have”: you say “at me” and use the endings you know.|Arabisch hat kein Verb „haben“: Man sagt „bei mir“ und nimmt die Endungen, die du kennst.",
+ skills:{
+  h:["I have, you have|Ich habe, du hast",'rc',"عِنْدَ plus the ending of the owner: عِنْدِي I have, عِنْدَهُ he has, عِنْدَهَا she has. The thing has no ال.|عِنْدَ und die Endung der Person: عِنْدِي ich habe, عِنْدَهُ er hat, عِنْدَهَا sie hat. Das Ding steht ohne ال."],
+  l:["I do not have|Ich habe nicht",'c',"Put لَيْسَ in front: لَيْسَ عِنْدِي وَقْت.|Stelle لَيْسَ davor: لَيْسَ عِنْدِي وَقْت."],
+  z:["The numbers 1 to 10|Die Zahlen 1 bis 10",'r',"وَاحِد ١, اِثْنَان ٢, ثَلَاثَة ٣, أَرْبَعَة ٤, خَمْسَة ٥, سِتَّة ٦, سَبْعَة ٧, ثَمَانِيَة ٨, تِسْعَة ٩, عَشَرَة ١٠. Digits run from left to right.|وَاحِد ١, اِثْنَان ٢, ثَلَاثَة ٣, أَرْبَعَة ٤, خَمْسَة ٥, سِتَّة ٦, سَبْعَة ٧, ثَمَانِيَة ٨, تِسْعَة ٩, عَشَرَة ١٠. Ziffern schreibt man von links nach rechts."]},
+ cards:{
+  need:["Why do you need this?|Wozu brauchst du das?","At the market you ask what they have, say what you have and understand the price.|Auf dem Markt fragst du, was es gibt, sagst, was du hast, und verstehst den Preis."],
+  context:["At the market|Auf dem Markt",{ex:[["هَلْ [[عِنْدَكَ]] تُفَّاح؟","Do you have apples?|Hast du Äpfel?"],["نَعَم، [[عِنْدِي]] تُفَّاح.","Yes, I have apples.|Ja, ich habe Äpfel."],["لِينَا [[عِنْدَهَا]] حَقِيبَة.","Lina has a bag.|Lina hat eine Tasche."]]},"You know these endings from بَيْتِي and بَيْتُكَ. What do they show here?|Diese Endungen kennst du von بَيْتِي und بَيْتُكَ. Was zeigen sie hier?"],
+  h:["“At me is …”|„Bei mir ist …“",{table:[["",""],["عِنْد[[ِي]]","I have|ich habe"],["عِنْدَ[[كَ]] / عِنْدَ[[كِ]]","you have|du hast"],["عِنْدَ[[هُ]]","he has|er hat"],["عِنْدَ[[هَا]]","she has|sie hat"],["عِنْدَ[[نَا]]","we have|wir haben"]]},{ex:[["عِنْدَنَا سَيَّارَة.","We have a car.|Wir haben ein Auto."]]}],
+  l:["لَيْسَ in front|لَيْسَ davor",{pair:[["have|haben","عِنْدِي وَقْت.","I have time.|Ich habe Zeit."],["not have|nicht haben","[[لَيْسَ]] عِنْدِي وَقْت.","I do not have time.|Ich habe keine Zeit."]]}],
+  z:["Counting to ten|Bis zehn zählen",{table:[["",""],["وَاحِد","١"],["اِثْنَان","٢"],["ثَلَاثَة","٣"],["أَرْبَعَة","٤"],["خَمْسَة","٥"]]},{table:[["",""],["سِتَّة","٦"],["سَبْعَة","٧"],["ثَمَانِيَة","٨"],["تِسْعَة","٩"],["عَشَرَة","١٠"]]},"The digits of a big number run from left to right: ٢٥ is 25.|Die Ziffern einer großen Zahl laufen von links nach rechts: ٢٥ ist 25."],
+  bridge:["What is different from your language|Was anders ist als in deiner Sprache","“She has a car” becomes “at her a car”. Do not look for a verb.|„Sie hat ein Auto“ wird zu „bei ihr ein Auto“. Ein Verb brauchst du nicht zu suchen."]},
+ errors:{
+  who:['h',"That ending belongs to someone else.|Diese Endung gehört zu jemand anderem.","The ending of عِنْدَ shows who has something.|Die Endung von عِنْدَ zeigt, wer etwas hat.","سَلْمَى عِنْدَهَا كَلْب.","Salma has a dog.|Salma hat einen Hund."],
+  al:['h',"The thing has no ال here.|Das Ding steht hier ohne ال.","“I have a car” is about any car.|„Ich habe ein Auto“ meint irgendein Auto.","عِنْدِي سَيَّارَة.","I have a car.|Ich habe ein Auto."],
+  noend:['h',"The ending is missing.|Die Endung fehlt.","عِنْدَ needs an ending or a name after it.|عِنْدَ braucht eine Endung oder einen Namen.","عِنْدِي قَلَم.","I have a pen.|Ich habe einen Stift."],
+  laa:['l',"لَا is for verbs.|لَا gehört zu Verben.","There is no verb here, so use لَيْسَ.|Hier steht kein Verb, deshalb nimmst du لَيْسَ.","لَيْسَ عِنْدِي مِفْتَاح.","I do not have a key.|Ich habe keinen Schlüssel."],
+  num:['z',"That is another number.|Das ist eine andere Zahl.","Count up from وَاحِد until you reach it.|Zähle von وَاحِد an, bis du sie erreichst.","ثَلَاثَة، أَرْبَعَة، خَمْسَة","three, four, five|drei, vier, fünf"]},
+ q:[
+ ['g','h','d',1,'food',"___ تُفَّاحٌ وَمَوْز.",'عِنْدِي','',"I have apples and bananas.|Ich habe Äpfel und Bananen.",{cue:'عِنْدَ + أَنَا',bad:{'عِنْدَ':'noend','عِنْدَنَا':'who'}}],
+ ['m','h','d',1,'family','',["عِنْدَهَا","عِنْدَهُ","عِنْدِي"],"",{p:"أُخْتِي ___ قِطَّة.",tr:"My sister has a cat.|Meine Schwester hat eine Katze.",bad:{1:'who',2:'who'}}],
+ ['g','h','b',1,'family',"كَرِيمٌ ___ كَلْب.",'عِنْدَهُ','',"Karim has a dog.|Karim hat einen Hund.",{cue:'عِنْدَهُ / عِنْدَهَا',bad:{'عِنْدَهَا':'who'}}],
+ ['m','h','c',1,'food',"Which part of the word says “I”?|Welcher Teil des Wortes sagt „ich“?",["the ending ـِي|die Endung ـِي","the beginning عِنْد|der Anfang عِنْد","the word تُفَّاح|das Wort تُفَّاح"],"",{dim:'r',p:"عِنْدِي تُفَّاح. عِنْدَنَا تُفَّاح.",tr:"I have apples. We have apples.|Ich habe Äpfel. Wir haben Äpfel."}],
+ ['m','h','p',1,'food','',["عِنْدَكِ","عِنْدَكَ","عِنْدَهَا"],"To a woman the ending is ـكِ.|Zu einer Frau heißt die Endung ـكِ.",{p:"يَا سَلْمَى، هَلْ ___ مَاء؟",tr:"Salma, do you have water?|Salma, hast du Wasser?",bad:{1:'who',2:'who'}}],
+ ['f','h','p',2,'city',"عِنْدِي السَّيَّارَة.","عِنْدِي سَيَّارَة.","","I have a car.|Ich habe ein Auto.",{bad:[["السيارة",'al']]}],
+ ['c','h','pr',2,'home',"Say it about us: we.|Sag es über uns: wir.","عِنْدَهُ بَيْتٌ كَبِير.","عِنْدَنَا بَيْتٌ كَبِير.","","We have a big house.|Wir haben ein großes Haus.",{bad:[["عنده|عندي",'who'],["عند بيت",'noend']]}],
+ ['g','l','p',1,'work',"___ عِنْدِي وَقْت.",'لَيْسَ','',"I do not have time.|Ich habe keine Zeit.",{cue:'لَا / لَيْسَ',bad:{'لَا':'laa'}}],
+ ['c','l','p',2,'home',"Say the opposite.|Sage das Gegenteil.","عِنْدَهَا مِفْتَاح.","لَيْسَ عِنْدَهَا مِفْتَاح.","","She does not have a key.|Sie hat keinen Schlüssel.",{bad:[["^لا",'laa'],["عنده مفتاح",'who']]}],
+ ['f','l','pr',2,'food',"لَا عِنْدَنَا قَهْوَة.","لَيْسَ عِنْدَنَا قَهْوَة.","","We do not have coffee.|Wir haben keinen Kaffee.",{bad:[["^لا",'laa']]}],
+ ['m','z','p',1,'food',"Which number is this?|Welche Zahl ist das?",["7|7","6|6","9|9"],"",{p:"سَبْعَة",bad:{1:'num',2:'num'}}],
+ ['m','z','p',1,'food',"Which digit is خَمْسَة?|Welche Ziffer ist خَمْسَة?",["٥","٤","٦"],"",{bad:{1:'num',2:'num'}}],
+ ['m','z','pr',2,'food',"What comes next?|Was kommt als Nächstes?",["عَشَرَة","ثَلَاثَة","خَمْسَة"],"",{p:"سَبْعَة، ثَمَانِيَة، تِسْعَة، ___",bad:{1:'num',2:'num'}}],
+ ['m','z','i',2,'food',"How much is it?|Was kostet es?",["3 dinars|3 Dinar","4 dinars|4 Dinar","8 dinars|8 Dinar"],"",{p:"الكِيلُو بِثَلَاثَةِ دَنَانِير.",tr:"The kilo costs three dinars.|Das Kilo kostet drei Dinar.",late:1,bad:{1:'num',2:'num'}}],
+ ['o','h','i',2,'school',"هَلْ عِنْدَكُمْ كِتَابٌ عَرَبِيّ؟","","Do you have an Arabic book?|Habt ihr ein arabisches Buch?"],
+ ['k','l h','i',2,'work',"Say: She does not have an office.|Sage: Sie hat kein Büro.","لَيْسَ / عِنْدَ / مَكْتَب","لَيْسَ عِنْدَهَا مَكْتَب.","","She does not have an office.|Sie hat kein Büro.",{bad:[["^لا",'laa'],["عنده مكتب|عندي",'who'],["عند مكتب",'noend']]}],
+ ['w','h','w',2,'my bag',"What do you have in your bag and what not? Write three sentences.|Was hast du in deiner Tasche und was nicht? Schreibe drei Sätze.","عِنْدِي كِتَابٌ وَقَلَم. عِنْدِي مِفْتَاح. لَيْسَ عِنْدِي مَاء.",{re:HAVE,words:['عِنْدِي','لَيْسَ عِنْدِي','كِتَاب','مِفْتَاح','قَلَم','مَاء']}],
+ ['g','h','Tb',1,'travel',"نَحْنُ فِي المَطَار. ___ حَقِيبَةٌ كَبِيرَة.",'عِنْدَنَا','',"We are at the airport. We have a big suitcase.|Wir sind am Flughafen. Wir haben einen großen Koffer.",{cue:'عِنْدَ + نَحْنُ',bad:{'عِنْدِي':'who','عِنْدَ':'noend'}}],
+ ['g','l','Tb',1,'sports',"___ عِنْدِي كُرَة.",'لَيْسَ','',"I do not have a ball.|Ich habe keinen Ball.",{cue:'لَا / لَيْسَ',bad:{'لَا':'laa'}}],
+ ['m','z','Tb',1,'travel',"Which bus is it?|Welcher Bus ist es?",["8|8","2|2","6|6"],"",{p:"ثَمَانِيَة",bad:{1:'num',2:'num'}}],
+ ['f','h','Ta',2,'music',"سَلْمَى عِنْدَهُ عُود.","سَلْمَى عِنْدَهَا عُود.","","Salma has an oud.|Salma hat eine Oud.",{bad:[["عنده عود",'who']]}],
+ ['c','l','Ta',2,'music',"Say the opposite.|Sage das Gegenteil.","عِنْدِي بِيَانُو.","لَيْسَ عِنْدِي بِيَانُو.","","I do not have a piano.|Ich habe kein Klavier.",{bad:[["^لا",'laa']]}],
+ ['k','h','Tt',2,'neighbors',"Ask your neighbors, several people: Do you have milk?|Frag deine Nachbarn, mehrere Personen: Habt ihr Milch?","هَلْ / عِنْدَ / حَلِيب","هَلْ عِنْدَكُمْ حَلِيب؟","","Do you have milk?|Habt ihr Milch?",{bad:[["الحليب",'al'],["عندك |عندي",'who'],["عند حليب",'noend']]}],
+ ['m','z','Tt',2,'neighbors',"Which flat is the neighbor’s?|Welche Wohnung hat der Nachbar?",["number 4|Nummer 4","number 5|Nummer 5","number 9|Nummer 9"],"",{p:"شَقَّةُ جَارِي رَقْمُ أَرْبَعَة.",tr:"My neighbor’s flat is number four.|Die Wohnung meines Nachbarn ist Nummer vier.",late:1,bad:{1:'num',2:'num'}}],
+ ['w','h','Tp',2,'neighbors',"You are planning a meal with your neighbors. Write what you have and what you do not have.|Du planst ein Essen mit den Nachbarn. Schreibe, was du hast und was nicht.","عِنْدِي خُبْزٌ وَجُبْن. عِنْدَنَا طَاوِلَةٌ كَبِيرَة. لَيْسَ عِنْدِي عَصِير.",{re:HAVE,words:['خُبْز','جُبْن','عَصِير','لَيْسَ عِنْدِي']}]
+ ]});
+
+/* ---------- a1-6: adjectives ---------- */
+U('A1',5,{focus:'contrast',contrast:'l',core:['a'],minutes:14,about:"The adjective follows the noun and copies it: ة for ة, ال for ال.|Das Adjektiv folgt dem Nomen und macht es ihm nach: ة zu ة, ال zu ال.",
+ skills:{
+  o:["Noun first|Zuerst das Nomen",'rc',"First the noun, then the adjective: بَيْتٌ كَبِير. جِدًّا (very) comes last.|Zuerst das Nomen, dann das Adjektiv: بَيْتٌ كَبِير. جِدًّا (sehr) steht am Schluss."],
+  a:["ة with ة|ة zu ة",'rc',"A feminine noun needs an adjective with ة: مَدِينَةٌ كَبِيرَة.|Ein weibliches Nomen braucht ein Adjektiv mit ة: مَدِينَةٌ كَبِيرَة.",{needs:['gender.g']}],
+  l:["“the new house” or “the house is new”|„das neue Haus“ oder „das Haus ist neu“",'rc',"ال on both words: the new house. ال only on the first word: the house is new.|ال an beiden Wörtern: das neue Haus. ال nur am ersten Wort: das Haus ist neu."]},
+ cards:{
+  need:["Why do you need this?|Wozu brauchst du das?","You describe your city, your flat and the weather: big, small, old, hot.|Du beschreibst deine Stadt, deine Wohnung und das Wetter: groß, klein, alt, heiß."],
+  context:["A big city|Eine große Stadt",{ex:[["عَمَّانُ مَدِينَةٌ [[كَبِيرَة]].","Amman is a big city.|Amman ist eine große Stadt."],["هٰذَا بَيْتٌ [[كَبِير]].","This is a big house.|Das ist ein großes Haus."],["عِنْدِي سَيَّارَةٌ [[صَغِيرَة]].","I have a small car.|Ich habe ein kleines Auto."]]},"Where is the word for “big”? And why does it have two forms?|Wo steht das Wort für „groß“? Und warum hat es zwei Formen?"],
+  o:["“Car old”|„Auto alt“",{ex:[["سَيَّارَةٌ [[قَدِيمَة]]","an old car|ein altes Auto"],["جَارٌ [[لَطِيف]]","a nice neighbor|ein netter Nachbar"],["الطَّقْسُ حَارٌّ [[جِدًّا]].","The weather is very hot.|Das Wetter ist sehr heiß."]]}],
+  a:["The adjective copies the noun|Das Adjektiv macht das Nomen nach",{table:[["Masculine|Männlich","Feminine|Weiblich"],["بَيْتٌ كَبِير","مَدِينَةٌ كَبِيرَ[[ة]]"],["كِتَابٌ جَدِيد","حَقِيبَةٌ جَدِيدَ[[ة]]"],["البَيْتُ جَمِيل","الغُرْفَةُ جَمِيلَ[[ة]]"]]}],
+  l:["One ال makes the difference|Ein ال macht den Unterschied",{pair:[["part of a sentence|Teil eines Satzes","البَيْتُ [[ال]]جَدِيد","the new house|das neue Haus"],["a whole sentence|ein ganzer Satz","البَيْتُ جَدِيد.","The house is new.|Das Haus ist neu."]]},{ex:[["البَيْتُ [[ال]]جَدِيدُ جَمِيل.","The new house is beautiful.|Das neue Haus ist schön."]]}],
+  bridge:["What is different from your language|Was anders ist als in deiner Sprache","English says “big house” and never changes “big”. Arabic says “house big” and changes both the ending and the ال.|Deutsch sagt „das große Haus“, aber „das Haus ist groß“. Im Arabischen zeigt diesen Unterschied allein das zweite ال."]},
+ errors:{
+  ord:['o',"The noun comes first.|Zuerst kommt das Nomen.","Arabic names the thing first, then says what it is like.|Arabisch nennt zuerst das Ding, dann die Eigenschaft.","هٰذَا كِتَابٌ جَدِيد.","This is a new book.|Das ist ein neues Buch."],
+  nota:['a',"ة is missing on the adjective.|Am Adjektiv fehlt das ة.","The noun is feminine, so the adjective takes ة too.|Das Nomen ist weiblich, deshalb bekommt auch das Adjektiv ein ة.","هٰذِهِ غُرْفَةٌ صَغِيرَة.","This is a small room.|Das ist ein kleines Zimmer."],
+  ta:['a',"There is a ة too many.|Hier ist ein ة zu viel.","The noun is masculine, so the adjective stays without ة.|Das Nomen ist männlich, deshalb bleibt das Adjektiv ohne ة.","هٰذَا بَيْتٌ صَغِير.","This is a small house.|Das ist ein kleines Haus."],
+  isal:['l',"That means “the … one”, not “is …”.|Das heißt „der, die, das …“, nicht „ist …“.","With ال on both words the sentence is not finished yet.|Mit ال an beiden Wörtern ist der Satz noch nicht fertig.","البَيْتُ كَبِير.","The house is big.|Das Haus ist groß."],
+  noal:['l',"The second ال is missing.|Das zweite ال fehlt.","For “the new house” both words need ال.|Für „das neue Haus“ brauchen beide Wörter ال.","البَيْتُ الجَدِيد","the new house|das neue Haus"]},
+ q:[
+ ['g','a','d',1,'city',"هٰذِهِ مَدِينَةٌ ___.",'جَمِيلَة','',"This is a beautiful city.|Das ist eine schöne Stadt.",{cue:'جَمِيل',bad:{'جَمِيل':'nota'}}],
+ ['m','a','d',1,'home','',["كَبِير","كَبِيرَة"],"",{p:"هٰذَا بَابٌ ___.",tr:"This is a big door.|Das ist eine große Tür.",bad:{1:'ta'}}],
+ ['g','a','b',1,'home',"الغُرْفَةُ ___.",'صَغِيرَة','',"The room is small.|Das Zimmer ist klein.",{cue:'صَغِير / صَغِيرَة',bad:{'صَغِير':'nota'}}],
+ ['m','a','c',1,'city',"Why does the second adjective have ة?|Warum hat das zweite Adjektiv ein ة?",["because سَيَّارَة is feminine|weil سَيَّارَة weiblich ist","because the car is big|weil das Auto groß ist","because it is the last word|weil es das letzte Wort ist"],"",{dim:'r',p:"بَيْتٌ قَدِيم – سَيَّارَةٌ قَدِيمَة",tr:"an old house – an old car|ein altes Haus – ein altes Auto"}],
+ ['o','o','p',1,'home',"عِنْدِي شَقَّةٌ جَدِيدَةٌ وَجَمِيلَة.","","I have a new and beautiful flat.|Ich habe eine neue und schöne Wohnung."],
+ ['f','o','pr',2,'work',"كَرِيمٌ عِنْدَهُ جَدِيدٌ مَكْتَب.","كَرِيمٌ عِنْدَهُ مَكْتَبٌ جَدِيد.","","Karim has a new office.|Karim hat ein neues Büro.",{bad:[["جديد مكتب",'ord']]}],
+ ['m','o','p',1,'food',"Which one means “very hot”?|Was heißt „sehr heiß“?",["حَارٌّ جِدًّا","جِدًّا حَارّ"],"",{bad:{1:'ord'}}],
+ ['g','a','p',1,'friends',"صَدِيقَتِي ___ جِدًّا.",'لَطِيفَةٌ','',"My friend (a woman) is very nice.|Meine Freundin ist sehr nett.",{cue:'لَطِيف',bad:{'لَطِيف':'nota'}}],
+ ['c','a','p',2,'city',"Say it about the car: السَّيَّارَةُ …|Sag es über das Auto: السَّيَّارَةُ …","البَيْتُ قَدِيم.","السَّيَّارَةُ قَدِيمَة.","","The car is old.|Das Auto ist alt.",{bad:[["قديم$",'nota'],["القديمة",'isal']]}],
+ ['f','a','pr',2,'school',"هٰذَا كِتَابٌ جَدِيدَة.","هٰذَا كِتَابٌ جَدِيد.","","This is a new book.|Das ist ein neues Buch.",{bad:[["جديدة",'ta']]}],
+ ['m','l','p',2,'home',"What does this mean?|Was bedeutet das?",["the big house|das große Haus","The house is big.|Das Haus ist groß.","a big house|ein großes Haus"],"",{p:"البَيْتُ الكَبِير",bad:{1:'noal',2:'noal'}}],
+ ['m','l','pr',2,'home',"What does this mean?|Was bedeutet das?",["The room is new.|Das Zimmer ist neu.","the new room|das neue Zimmer"],"",{p:"الغُرْفَةُ جَدِيدَة.",bad:{1:'isal'}}],
+ ['g','l','p',2,'family',"هٰذِهِ أُخْتِي ___ نُور.",'الصَّغِيرَةُ','أُخْتِي is already definite, so the adjective takes ال.|أُخْتِي ist schon bestimmt, deshalb bekommt das Adjektiv ال.',"This is my little sister Nour.|Das ist meine kleine Schwester Nour.",{cue:'صَغِيرَة',bad:{'صَغِيرَة':'noal','الصَّغِيرُ':'nota'}}],
+ ['c','l','i',3,'city',"Turn the sentence into “the old car …” and add “is small”.|Mach daraus „das alte Auto …“ und ergänze „ist klein“.","السَّيَّارَةُ قَدِيمَة. السَّيَّارَةُ صَغِيرَة.","السَّيَّارَةُ القَدِيمَةُ صَغِيرَة.","","The old car is small.|Das alte Auto ist klein.",{bad:[["السيارة قديمة",'noal'],["الصغيرة",'isal']]}],
+ ['g','a','i',2,'health',"المَاءُ ___ اليَوْم.",'بَارِدٌ','',"The water is cold today.|Das Wasser ist heute kalt.",{cue:'بَارِد / بَارِدَة',bad:{'بَارِدَة':'ta'}}],
+ ['k','o a','i',2,'home',"Say: I have a small cat.|Sage: Ich habe eine kleine Katze.","عِنْدِي / صَغِير / قِطَّة","عِنْدِي قِطَّةٌ صَغِيرَة.","","I have a small cat.|Ich habe eine kleine Katze.",{bad:[["صغيرة? قطة",'ord'],["صغير$",'nota']]}],
+ ['w','a','w',2,'my city',"Describe your city and your flat. Use at least three adjectives.|Beschreibe deine Stadt und deine Wohnung. Benutze mindestens drei Adjektive.","مَدِينَتِي كَبِيرَةٌ وَجَمِيلَة. شَقَّتِي صَغِيرَة. الطَّقْسُ بَارِد.",{re:B+"و?(ال)?(كبير|صغير|جميل|قديم|جديد|بارد|حار|لطيف|قريب|بعيد|رخيص|غال)(ة)?(ا)?"+E,words:['كَبِير','صَغِير','جَمِيل','قَدِيم','جَدِيد','قَرِيب']}],
+ ['g','a','Tb',1,'travel',"هٰذِهِ مَحَطَّةٌ ___.",'كَبِيرَة','',"This is a big station.|Das ist ein großer Bahnhof.",{cue:'كَبِير',bad:{'كَبِير':'nota'}}],
+ ['m','o','Tb',1,'music',"Which one means “a beautiful song”?|Was heißt „ein schönes Lied“?",["أُغْنِيَةٌ جَمِيلَة","جَمِيلَةٌ أُغْنِيَة","أُغْنِيَةٌ جَمِيل"],"",{bad:{1:'ord',2:'nota'}}],
+ ['m','l','Tb',1,'travel',"What does this mean?|Was bedeutet das?",["the new hotel|das neue Hotel","The hotel is new.|Das Hotel ist neu."],"",{p:"الفُنْدُقُ الجَدِيد",bad:{1:'noal'}}],
+ ['f','a','Ta',2,'sports',"الكُرَةُ جَدِيد.","الكُرَةُ جَدِيدَة.","","The ball is new.|Der Ball ist neu.",{bad:[["جديد$",'nota']]}],
+ ['g','l','Ta',2,'travel',"الفُنْدُقُ ___ فِي المَدِينَة.",'القَدِيمُ','',"The old hotel is in the city.|Das alte Hotel ist in der Stadt.",{cue:'قَدِيم',bad:{'قَدِيم':'noal'}}],
+ ['o','o l','Ta',2,'sports',"المَلْعَبُ الجَدِيدُ كَبِيرٌ جِدًّا.","","The new sports field is very big.|Der neue Sportplatz ist sehr groß."],
+ ['k','l a','Tt',3,'neighbors',"Say: The new neighbor (a woman) is nice.|Sage: Die neue Nachbarin ist nett.","جَارَة / جَدِيد / لَطِيف","الجَارَةُ الجَدِيدَةُ لَطِيفَة.","","The new neighbor is nice.|Die neue Nachbarin ist nett.",{bad:[["الجارة جديدة",'noal'],["اللطيفة",'isal'],["لطيف$|الجديد ",'nota']]}],
+ ['c','a','Tt',2,'neighbors',"Say it about a woman: جَارَتِي …|Sag es über eine Frau: جَارَتِي …","جَارِي طَوِيل.","جَارَتِي طَوِيلَة.","","My neighbor (a woman) is tall.|Meine Nachbarin ist groß.",{bad:[["طويل$",'nota']]}],
+ ['w','a','Tp',2,'neighbors',"Describe your street and your neighbors in three sentences.|Beschreibe deine Straße und deine Nachbarn in drei Sätzen.","الشَّارِعُ صَغِيرٌ وَقَدِيم. جَارِي لَطِيف. سَيَّارَتُهُ جَدِيدَة.",{re:B+"و?(ال)?(كبير|صغير|جميل|قديم|جديد|بارد|حار|لطيف|قريب|بعيد|طويل|رخيص)(ة)?(ا)?"+E,words:['الشَّارِع','جَارِي','جَارَتِي','لَطِيف','قَدِيم']}]
+ ]});
+
+/* ---------- a1-7: the present tense ---------- */
+const PRES=B+"و?(لا )?(اشرب|اكتب|اذهب|اعمل|ارجع|ادرس|اقرا|انام|ابدا|اكل|احب|اسكن|(ت|ي|ن)(شرب|كتب|ذهب|عمل|رجع|درس|قرا|نام|بدا|اكل|حب|سكن|لعب)(ين|ون)?|العب|اسمع|(ت|ي|ن)سمع)"+E;
+U('A1',6,{focus:'form',core:['v'],minutes:14,about:"The first letter of the verb says who is doing it.|Der erste Buchstabe des Verbs sagt, wer etwas tut.",
+ skills:{
+  v:["The first letter|Der erste Buchstabe",'rc',"أَ I, تَ you or she, يَ he, نَ we: أَكْتُبُ, تَكْتُبُ, يَكْتُبُ, نَكْتُبُ.|أَ ich, تَ du oder sie, يَ er, نَ wir: أَكْتُبُ, تَكْتُبُ, يَكْتُبُ, نَكْتُبُ."],
+  e:["Two endings|Zwei Endungen",'rc',"To a woman add ـِينَ: تَكْتُبِينَ. “They” ends in ـُونَ: يَكْتُبُونَ.|Zu einer Frau kommt ـِينَ dazu: تَكْتُبِينَ. „Sie“ (mehrere) endet auf ـُونَ: يَكْتُبُونَ."],
+  u:["Who is meant?|Wer ist gemeint?",'u',"The pronoun can be left out, because the verb shows the person. Only تَكْتُبُ has two meanings: you (to a man) or she.|Das Pronomen kann fehlen, denn das Verb zeigt die Person. Nur تَكْتُبُ hat zwei Bedeutungen: du (zu einem Mann) oder sie."]},
+ cards:{
+  need:["Why do you need this?|Wozu brauchst du das?","You tell people what you do every day and ask what they do.|Du erzählst, was du jeden Tag machst, und fragst andere danach."],
+  context:["My day|Mein Tag",{ex:[["[[أَ]]شْرَبُ القَهْوَةَ فِي الصَّبَاح.","I drink coffee in the morning.|Ich trinke morgens Kaffee."],["كَرِيمٌ [[يَ]]شْرَبُ الشَّاي.","Karim drinks tea.|Karim trinkt Tee."],["سَلْمَى [[تَ]]شْرَبُ المَاء.","Salma drinks water.|Salma trinkt Wasser."],["[[نَ]]شْرَبُ العَصِير.","We drink juice.|Wir trinken Saft."]]},"The verb is the same four times. What changes?|Viermal dasselbe Verb. Was ändert sich?"],
+  v:["The first letter is the person|Der erste Buchstabe ist die Person",{table:[["",""],["[[أَ]]كْتُبُ","I write|ich schreibe"],["[[تَ]]كْتُبُ","you write (to a man)|du schreibst (zu einem Mann)"],["[[يَ]]كْتُبُ","he writes|er schreibt"],["[[تَ]]كْتُبُ","she writes|sie schreibt"],["[[نَ]]كْتُبُ","we write|wir schreiben"]]}],
+  e:["Two forms get an ending too|Zwei Formen bekommen auch eine Endung",{table:[["",""],["تَكْتُب[[ِينَ]]","you write (to a woman)|du schreibst (zu einer Frau)"],["يَكْتُب[[ُونَ]]","they write|sie schreiben"]]},"At the end of a sentence you hear ـِين and ـُون.|Am Satzende hörst du ـِين und ـُون."],
+  u:["Leave the pronoun out|Das Pronomen weglassen",{pair:[["normal|normal","[[أَذْهَبُ]] إِلَى العَمَل.","I go to work.|Ich gehe zur Arbeit."],["with stress on “I”|mit Betonung auf „ich“","[[أَنَا]] أَذْهَبُ إِلَى العَمَل.","I (not you) go to work.|Ich (nicht du) gehe zur Arbeit."]]}],
+  bridge:["What is different from your language|Was anders ist als in deiner Sprache","“I write” and “I am writing” are the same in Arabic: أَكْتُبُ.|Im Deutschen ändert sich vor allem das Ende: ich schreibe, du schreibst. Im Arabischen zuerst der Anfang."]},
+ errors:{
+  per:['v',"The first letter shows another person.|Der erste Buchstabe zeigt eine andere Person.","أَ is I, تَ you or she, يَ he, نَ we.|أَ ist ich, تَ du oder sie, يَ er, نَ wir.","سَلْمَى تَدْرُسُ.","Salma studies.|Salma studiert."],
+  fem:['e',"The ending for a woman is missing.|Die Endung für eine Frau fehlt.","When you talk to a woman, the verb ends in ـِينَ.|Wenn du mit einer Frau sprichst, endet das Verb auf ـِينَ.","مَاذَا تَشْرَبِين؟","What are you drinking?|Was trinkst du?"],
+  plu:['e',"The ending for several people is missing.|Die Endung für mehrere Personen fehlt.","“They” needs يَ at the front and ـُونَ at the end.|„Sie“ (mehrere) braucht يَ am Anfang und ـُونَ am Ende.","هُمْ يَعْمَلُون.","They work.|Sie arbeiten."],
+  amb:['u',"Look at the first letter again.|Schau noch einmal auf den ersten Buchstaben.","It tells you the person, even without a pronoun.|Er verrät die Person, auch ohne Pronomen.","نَذْهَبُ إِلَى السُّوق.","We go to the market.|Wir gehen auf den Markt."]},
+ q:[
+ ['g','v','d',1,'work',"أَنَا ___ فِي مَطْعَم.",'أَعْمَلُ','',"I work in a restaurant.|Ich arbeite in einem Restaurant.",{cue:'أَعْمَلُ / يَعْمَلُ / تَعْمَلُ',bad:{'يَعْمَلُ':'per','تَعْمَلُ':'per'}}],
+ ['m','v','d',1,'family','',["يَقْرَأُ","تَقْرَأُ","أَقْرَأُ"],"",{p:"أَبِي ___ الجَرِيدَة.",tr:"My father reads the newspaper.|Mein Vater liest die Zeitung.",bad:{1:'per',2:'per'}}],
+ ['g','v','b',1,'school',"نَحْنُ ___ العَرَبِيَّة.",'نَدْرُسُ','',"We study Arabic.|Wir lernen Arabisch.",{cue:'نَدْرُسُ / يَدْرُسُ',bad:{'يَدْرُسُ':'per'}}],
+ ['m','v','c',1,'home',"Which letter says “we”?|Welcher Buchstabe sagt „wir“?",["نَـ","يَـ","أَ"],"",{dim:'r',p:"أَشْرَبُ، يَشْرَبُ، نَشْرَبُ",tr:"I drink, he drinks, we drink|ich trinke, er trinkt, wir trinken"}],
+ ['g','v','p',1,'school',"سَلْمَى ___ فِي الجَامِعَة.",'تَدْرُسُ','',"Salma studies at the university.|Salma studiert an der Universität.",{cue:'يَدْرُسُ',bad:{'يَدْرُسُ':'per','أَدْرُسُ':'per'}}],
+ ['c','v','p',2,'home',"Say it about yourself: I.|Sag es über dich: ich.","يَرْجِعُ إِلَى البَيْت.","أَرْجِعُ إِلَى البَيْت.","","I go back home.|Ich gehe nach Hause zurück.",{alt:"أَنَا أَرْجِعُ إِلَى البَيْت.",bad:[["يرجع|ترجع|نرجع",'per']]}],
+ ['f','v','pr',2,'family',"أُمِّي يَعْمَلُ فِي المُسْتَشْفَى.","أُمِّي تَعْمَلُ فِي المُسْتَشْفَى.","","My mother works in the hospital.|Meine Mutter arbeitet im Krankenhaus.",{bad:[["يعمل",'per']]}],
+ ['g','e','p',1,'friends',"مَاذَا ___ يَا لِينَا؟",'تَكْتُبِينَ','',"What are you writing, Lina?|Was schreibst du, Lina?",{cue:'تَكْتُبُ / تَكْتُبِينَ',bad:{'تَكْتُبُ':'fem'}}],
+ ['g','e','p',2,'food',"هُمْ ___ الشَّايَ كُلَّ يَوْم.",'يَشْرَبُونَ','',"They drink tea every day.|Sie trinken jeden Tag Tee.",{cue:'يَشْرَبُ',bad:{'يَشْرَبُ':'plu','تَشْرَبُونَ':'per','نَشْرَبُ':'per'}}],
+ ['c','e','pr',2,'work',"Ask a woman the same thing.|Frag dasselbe eine Frau.","هَلْ تَعْمَلُ اليَوْم؟","هَلْ تَعْمَلِينَ اليَوْم؟","","Are you working today?|Arbeitest du heute?",{bad:[["تعمل اليوم",'fem']]}],
+ ['m','u','p',2,'city',"Who goes to the market?|Wer geht auf den Markt?",["we|wir","I|ich","they|sie"],"",{p:"نَذْهَبُ إِلَى السُّوق.",tr:"We go to the market.|Wir gehen auf den Markt.",late:1,dim:'u',bad:{1:'amb',2:'amb'}}],
+ ['m','u','pr',2,'school',"Who can be meant?|Wer kann gemeint sein?",["she or you (a man)|sie oder du (ein Mann)","only he|nur er","I or we|ich oder wir"],"",{p:"تَقْرَأُ كَثِيرًا.",dim:'u',bad:{1:'amb',2:'amb'}}],
+ ['m','u','i',2,'home',"Which sentence goes on correctly?|Welcher Satz passt als Fortsetzung?",["يَشْرَبُ القَهْوَةَ وَيَقْرَأُ الجَرِيدَة.","تَشْرَبُ القَهْوَةَ وَتَقْرَأُ الجَرِيدَة.","أَشْرَبُ القَهْوَةَ وَأَقْرَأُ الجَرِيدَة."],"",{p:"هٰذَا كَرِيم. …",dim:'u',tr:"This is Karim. He drinks coffee and reads the newspaper.|Das ist Karim. Er trinkt Kaffee und liest die Zeitung.",late:1,bad:{1:'amb',2:'amb'}}],
+ ['f','e','i',2,'work',"هُمْ يَعْمَلُ كَثِيرًا.","هُمْ يَعْمَلُونَ كَثِيرًا.","","They work a lot.|Sie arbeiten viel.",{bad:[["يعمل كثيرا",'plu']]}],
+ ['o','v','i',2,'school',"أَكْتُبُ الوَاجِبَ بَعْدَ الدَّرْس.","","I do my homework after the lesson.|Ich mache nach dem Unterricht die Hausaufgabe.",{alt:["بَعْدَ الدَّرْسِ أَكْتُبُ الوَاجِب.","أَكْتُبُ بَعْدَ الدَّرْسِ الوَاجِب."]}],
+ ['w','v','w',2,'my day',"Write about your day: morning, midday, evening. At least three verbs.|Schreibe über deinen Tag: Morgen, Mittag, Abend. Mindestens drei Verben.","فِي الصَّبَاحِ أَشْرَبُ القَهْوَة. أَذْهَبُ إِلَى العَمَل. وَفِي المَسَاءِ أَقْرَأُ كِتَابًا.",{re:PRES,words:['فِي الصَّبَاح','أَشْرَبُ','أَذْهَبُ','أَعْمَلُ','أَرْجِعُ','أَقْرَأُ']}],
+ ['g','v','Tb',1,'music',"نَحْنُ ___ المُوسِيقَى كُلَّ مَسَاء.",'نَسْمَعُ','',"We listen to music every evening.|Wir hören jeden Abend Musik.",{cue:'يَسْمَعُ',bad:{'يَسْمَعُ':'per','أَسْمَعُ':'per'}}],
+ ['g','e','Tb',1,'sports',"هَلْ ___ الكُرَةَ يَا سَلْمَى؟",'تَلْعَبِينَ','',"Do you play ball, Salma?|Spielst du Ball, Salma?",{cue:'تَلْعَبُ',bad:{'تَلْعَبُ':'fem'}}],
+ ['m','u','Tb',1,'travel',"Who is travelling?|Wer reist?",["I|ich","he|er","we|wir"],"",{p:"أُسَافِرُ إِلَى القَاهِرَة.",tr:"I am travelling to Cairo.|Ich reise nach Kairo.",late:1,dim:'u',bad:{1:'amb',2:'amb'}}],
+ ['f','v','Ta',2,'sports',"أَخِي تَلْعَبُ كُلَّ يَوْم.","أَخِي يَلْعَبُ كُلَّ يَوْم.","","My brother plays every day.|Mein Bruder spielt jeden Tag.",{bad:[["تلعب|العب",'per']]}],
+ ['c','e','Ta',2,'music',"Say it about several people: they.|Sag es über mehrere Personen: sie.","يَسْمَعُ أُغْنِيَة.","يَسْمَعُونَ أُغْنِيَة.","","They are listening to a song.|Sie hören ein Lied.",{alt:"هُمْ يَسْمَعُونَ أُغْنِيَة.",bad:[["يسمع اغنية",'plu'],["تسمعون",'per']]}],
+ ['k','v','Tt',2,'neighbors',"Say: My neighbor (a man) drinks coffee in the morning.|Sage: Mein Nachbar trinkt morgens Kaffee.","جَارِي / شَرِبَ / القَهْوَة / فِي الصَّبَاح","جَارِي يَشْرَبُ القَهْوَةَ فِي الصَّبَاح.","","My neighbor drinks coffee in the morning.|Mein Nachbar trinkt morgens Kaffee.",{alt:["فِي الصَّبَاحِ يَشْرَبُ جَارِي القَهْوَة.","يَشْرَبُ جَارِي القَهْوَةَ فِي الصَّبَاح."],bad:[["تشرب|اشرب|نشرب",'per']]}],
+ ['g','v','Tt',2,'neighbors',"جَارَتِي ___ إِلَى السُّوقِ كُلَّ صَبَاح.",'تَذْهَبُ','',"My neighbor (a woman) goes to the market every morning.|Meine Nachbarin geht jeden Morgen auf den Markt.",{cue:'ذَهَبَ',bad:{'يَذْهَبُ':'per','أَذْهَبُ':'per'}}],
+ ['w','v','Tp',2,'neighbors',"What do your neighbors do every day? Write three sentences.|Was machen deine Nachbarn jeden Tag? Schreibe drei Sätze.","جَارِي يَعْمَلُ فِي مَكْتَب. جَارَتِي تَدْرُسُ فِي الجَامِعَة. نَشْرَبُ الشَّايَ فِي المَسَاء.",{re:PRES,words:['جَارِي','جَارَتِي','يَعْمَلُ','تَدْرُسُ','كُلَّ يَوْم']}]
+ ]});
+
+/* ---------- a1-8: questions and negation ---------- */
+U('A1',7,{focus:'contrast',contrast:'s',core:['l','s'],minutes:14,about:"Question words at the front, and two words for “not”: لَا with a verb, لَيْسَ without.|Fragewörter am Anfang und zwei Wörter für „nicht“: لَا mit Verb, لَيْسَ ohne.",
+ skills:{
+  q:["The question words|Die Fragewörter",'rc',"مَنْ who, مَا / مَاذَا what, أَيْنَ where, مَتَى when, لِمَاذَا why, كَيْفَ how. They come first; the rest stays as it is.|مَنْ wer, مَا / مَاذَا was, أَيْنَ wo, مَتَى wann, لِمَاذَا warum, كَيْفَ wie. Sie stehen am Anfang; der Rest bleibt, wie er ist."],
+  m:["مَا or مَاذَا|مَا oder مَاذَا",'r',"مَا goes with a noun or هٰذَا, مَاذَا with a verb: مَا هٰذَا؟ مَاذَا تَأْكُل؟|مَا steht bei einem Nomen oder هٰذَا, مَاذَا bei einem Verb: مَا هٰذَا؟ مَاذَا تَأْكُل؟"],
+  l:["لَا before a verb|لَا vor einem Verb",'c',"لَا stands directly before a verb in the present: لَا أَشْرَبُ.|لَا steht direkt vor einem Verb in der Gegenwart: لَا أَشْرَبُ."],
+  s:["لَيْسَ without a verb|لَيْسَ ohne Verb",'rc',"In a sentence without a verb use لَيْسَ, and لَيْسَتْ for feminine nouns. An adjective after it ends in ـًا or ـَةً.|In einem Satz ohne Verb nimmst du لَيْسَ, bei weiblichen Nomen لَيْسَتْ. Ein Adjektiv danach endet auf ـًا oder ـَةً."]},
+ cards:{
+  need:["Why do you need this?|Wozu brauchst du das?","In a restaurant you ask what there is and say what you do not like.|Im Restaurant fragst du, was es gibt, und sagst, was du nicht magst."],
+  context:["In the restaurant|Im Restaurant",{ex:[["[[لَا]] آكُلُ اللَّحْم.","I do not eat meat.|Ich esse kein Fleisch."],["[[لَا]] أُحِبُّ السُّكَّر.","I do not like sugar.|Ich mag keinen Zucker."],["الدَّجَاجُ [[لَيْسَ]] حَارًّا.","The chicken is not spicy.|Das Hähnchen ist nicht scharf."],["القَهْوَةُ [[لَيْسَتْ]] بَارِدَة.","The coffee is not cold.|Der Kaffee ist nicht kalt."]]},"Two words for “not”. In which sentences is there a verb?|Zwei Wörter für „nicht“. In welchen Sätzen steht ein Verb?"],
+  q:["Ask in one word|Mit einem Wort fragen",{table:[["",""],["[[مَنْ]] هٰذَا؟","Who is this?|Wer ist das?"],["[[أَيْنَ]] المَطْعَم؟","Where is the restaurant?|Wo ist das Restaurant?"],["[[مَتَى]] تَرْجِع؟","When do you come back?|Wann kommst du zurück?"],["[[لِمَاذَا]] لَا تَأْكُل؟","Why don’t you eat?|Warum isst du nicht?"],["[[كَيْفَ]] الطَّعَام؟","How is the food?|Wie ist das Essen?"]]}],
+  m:["Two words for “what”|Zwei Wörter für „was“",{pair:[["+ noun|+ Nomen","[[مَا]] اسْمُكَ؟","What is your name?|Wie heißt du?"],["+ verb|+ Verb","[[مَاذَا]] تَشْرَب؟","What are you drinking?|Was trinkst du?"]]}],
+  l:["لَا and the verb stay together|لَا und das Verb bleiben zusammen",{ex:[["أَنَا [[لَا]] أَعْمَلُ اليَوْم.","I am not working today.|Ich arbeite heute nicht."],["هِيَ [[لَا]] تَشْرَبُ القَهْوَة.","She does not drink coffee.|Sie trinkt keinen Kaffee."]]}],
+  s:["Is there a verb?|Steht ein Verb da?",{pair:[["with a verb: لَا|mit Verb: لَا","كَرِيمٌ [[لَا]] يَعْمَل.","Karim does not work.|Karim arbeitet nicht."],["without a verb: لَيْسَ|ohne Verb: لَيْسَ","كَرِيمٌ [[لَيْسَ]] هُنَا.","Karim is not here.|Karim ist nicht hier."]]},{table:[["",""],["لَسْتُ","I am not|ich bin nicht"],["لَسْتَ / لَسْتِ","you are not|du bist nicht"],["لَيْسَ","he is not|er ist nicht"],["لَيْسَتْ","she is not|sie ist nicht"]]}],
+  bridge:["What is different from your language|Was anders ist als in deiner Sprache","English adds “do” (I don’t drink). Arabic adds nothing: لَا and the normal verb.|Deutsch hat „nicht“ und „kein“. Arabisch fragt etwas anderes: Steht ein Verb im Satz oder nicht?"]},
+ errors:{
+  laa:['s',"There is no verb here.|Hier steht kein Verb.","لَا belongs to a verb. Without a verb use لَيْسَ.|لَا gehört zu einem Verb. Ohne Verb nimmst du لَيْسَ.","البَيْتُ لَيْسَ كَبِيرًا.","The house is not big.|Das Haus ist nicht groß."],
+  lay:['l',"There is a verb here.|Hier steht ein Verb.","A verb in the present takes لَا.|Ein Verb in der Gegenwart bekommt لَا.","لَا أَعْرِف.","I do not know.|Ich weiß es nicht."],
+  fem:['s',"The form of لَيْسَ does not fit the person.|Die Form von لَيْسَ passt nicht zur Person.","لَيْسَ he, لَيْسَتْ she, لَسْتُ I.|لَيْسَ er, لَيْسَتْ sie, لَسْتُ ich.","هِيَ لَيْسَتْ هُنَا.","She is not here.|Sie ist nicht hier."],
+  acc:['s',"The ending ـًا is missing.|Die Endung ـًا fehlt.","After لَيْسَ a masculine adjective without ال ends in ـًا.|Nach لَيْسَ endet ein männliches Adjektiv ohne ال auf ـًا.","الشَّايُ لَيْسَ بَارِدًا.","The tea is not cold.|Der Tee ist nicht kalt."],
+  qw:['q',"That question word asks for something else.|Dieses Fragewort fragt nach etwas anderem.","Look at the answer: a person, a place, a time or a reason?|Schau auf die Antwort: Person, Ort, Zeit oder Grund?","أَيْنَ البَيْت؟ فِي عَمَّان.","Where is the house? In Amman.|Wo ist das Haus? In Amman."],
+  what:['m',"مَا and مَاذَا are mixed up.|مَا und مَاذَا sind vertauscht.","مَاذَا goes with a verb, مَا with a noun.|مَاذَا steht bei einem Verb, مَا bei einem Nomen.","مَاذَا تَقْرَأ؟","What are you reading?|Was liest du?"]},
+ q:[
+ ['g','l','d',1,'food',"أَنَا ___ أَشْرَبُ القَهْوَة.",'لَا','',"I do not drink coffee.|Ich trinke keinen Kaffee.",{cue:'لَا / لَيْسَ',bad:{'لَيْسَ':'lay'}}],
+ ['g','s','d',1,'home',"البَيْتُ ___ كَبِيرًا.",'لَيْسَ','',"The house is not big.|Das Haus ist nicht groß.",{cue:'لَا / لَيْسَ',bad:{'لَا':'laa'}}],
+ ['g','l','b',1,'work',"كَرِيمٌ ___ يَعْمَلُ اليَوْم.",'لَا','',"Karim is not working today.|Karim arbeitet heute nicht.",{cue:'لَا / لَيْسَ',bad:{'لَيْسَ':'lay'}}],
+ ['m','s','c',1,'food',"When do we use لَيْسَ?|Wann steht لَيْسَ?",["when there is no verb|wenn kein Verb da ist","when the sentence is a question|wenn der Satz eine Frage ist","when the food is cold|wenn das Essen kalt ist"],"",{dim:'r',p:"لَا آكُلُ اللَّحْم. اللَّحْمُ لَيْسَ بَارِدًا.",tr:"I do not eat meat. The meat is not cold.|Ich esse kein Fleisch. Das Fleisch ist nicht kalt."}],
+ ['m','q','p',1,'city','',["أَيْنَ","مَتَى","مَنْ"],"",{p:"___ المَطْعَم؟ – فِي هٰذَا الشَّارِع.",tr:"Where is the restaurant? – In this street.|Wo ist das Restaurant? – In dieser Straße.",late:1,bad:{1:'qw',2:'qw'}}],
+ ['g','q','p',1,'work',"___ تَرْجِعُ إِلَى البَيْت؟ – فِي السَّاعَةِ العَاشِرَة.",'مَتَى','',"When do you go home? – At ten.|Wann gehst du nach Hause? – Um zehn.",{cue:'أَيْنَ / مَتَى / كَيْفَ',late:1,bad:{'أَيْنَ':'qw','كَيْفَ':'qw'}}],
+ ['c','q','pr',2,'family',"Ask for the person: who?|Frag nach der Person: wer?","هٰذَا أَخِي.","مَنْ هٰذَا؟","","Who is this?|Wer ist das?",{bad:[["^ما|^ماذا|^اين",'qw'],["^هل",'qw']]}],
+ ['m','m','p',1,'food','',["مَاذَا","مَا"],"",{p:"___ تَأْكُلُ فِي الصَّبَاح؟",tr:"What do you eat in the morning?|Was isst du morgens?",bad:{1:'what'}}],
+ ['m','m','pr',1,'school','',["مَا","مَاذَا"],"",{p:"___ اسْمُ المُعَلِّمَة؟",tr:"What is the teacher’s name?|Wie heißt die Lehrerin?",bad:{1:'what'}}],
+ ['c','l','p',2,'food',"Say the opposite.|Sage das Gegenteil.","أُحِبُّ السَّمَك.","لَا أُحِبُّ السَّمَك.","","I do not like fish.|Ich mag keinen Fisch.",{alt:"أَنَا لَا أُحِبُّ السَّمَك.",bad:[["ليس|لست",'lay']]}],
+ ['f','l','dpr',2,'family',"أُخْتِي لَيْسَ تَشْرَبُ الشَّاي.","أُخْتِي لَا تَشْرَبُ الشَّاي.","","My sister does not drink tea.|Meine Schwester trinkt keinen Tee.",{bad:[["ليس",'lay']]}],
+ ['g','s','dp',1,'food',"القَهْوَةُ ___ حَارَّة.",'لَيْسَتْ','',"The coffee is not hot.|Der Kaffee ist nicht heiß.",{cue:'لَا / لَيْسَ / لَيْسَتْ',bad:{'لَا':'laa','لَيْسَ':'fem'}}],
+ ['g','s','p',2,'health',"المَاءُ لَيْسَ ___.",'بَارِدًا','',"The water is not cold.|Das Wasser ist nicht kalt.",{cue:'بَارِد',bad:{'بَارِد':'acc'}}],
+ ['c','s','pr',2,'work',"Say the opposite about yourself: لَسْتُ …|Sage das Gegenteil über dich: لَسْتُ …","أَنَا مِنْ هُنَا.","لَسْتُ مِنْ هُنَا.","","I am not from here.|Ich bin nicht von hier.",{alt:"أَنَا لَسْتُ مِنْ هُنَا.",bad:[["لا من",'laa'],["ليس",'fem']]}],
+ ['f','s','i',2,'home',"الشَّقَّةُ لَا كَبِيرَة.","الشَّقَّةُ لَيْسَتْ كَبِيرَة.","","The flat is not big.|Die Wohnung ist nicht groß.",{bad:[["لا كبيرة",'laa'],["ليس كبيرة",'fem']]}],
+ ['g','l','i',2,'school',"نَحْنُ ___ نَدْرُسُ يَوْمَ الجُمْعَة.",'لَا','',"We do not study on Friday.|Am Freitag lernen wir nicht.",{cue:'لَا / لَسْنَا',bad:{'لَسْنَا':'lay'}}],
+ ['o','q l','i',2,'food',"لِمَاذَا لَا تَأْكُلُ السَّلَطَة؟","","Why don’t you eat the salad?|Warum isst du den Salat nicht?"],
+ ['w','l','w',2,'food',"What do you not like, not eat, not do? Write three sentences.|Was magst, isst oder machst du nicht? Schreibe drei Sätze.","لَا أُحِبُّ السَّمَك. لَا أَشْرَبُ القَهْوَةَ فِي المَسَاء. الطَّعَامُ الحَارُّ لَيْسَ جَيِّدًا.",{re:B+"و?(لا (ا|ن|ت|ي)\\p{L}+|ليست?|لست|لسنا)"+E,words:['لَا أُحِبُّ','لَا آكُلُ','لَا أَشْرَبُ','لَيْسَ']}],
+ ['g','l','Tb',1,'sports',"أَنَا ___ أَلْعَبُ الكُرَة.",'لَا','',"I do not play ball.|Ich spiele nicht Ball.",{cue:'لَا / لَيْسَ',bad:{'لَيْسَ':'lay'}}],
+ ['g','s','Tb',1,'travel',"الفُنْدُقُ ___ بَعِيدًا.",'لَيْسَ','',"The hotel is not far.|Das Hotel ist nicht weit.",{cue:'لَا / لَيْسَ',bad:{'لَا':'laa'}}],
+ ['m','q','Tb',1,'travel','',["مَتَى","أَيْنَ","مَنْ"],"",{p:"___ يَصِلُ القِطَار؟ – فِي السَّاعَةِ الخَامِسَة.",tr:"When does the train arrive? – At five.|Wann kommt der Zug an? – Um fünf.",late:1,bad:{1:'qw',2:'qw'}}],
+ ['f','s','Ta',2,'music',"الأُغْنِيَةُ لَيْسَ طَوِيلَة.","الأُغْنِيَةُ لَيْسَتْ طَوِيلَة.","","The song is not long.|Das Lied ist nicht lang.",{bad:[["ليس طويلة",'fem'],["لا طويلة",'laa']]}],
+ ['c','l','Ta',2,'sports',"Say the opposite.|Sage das Gegenteil.","يَلْعَبُونَ اليَوْم.","لَا يَلْعَبُونَ اليَوْم.","","They are not playing today.|Sie spielen heute nicht.",{bad:[["ليس",'lay']]}],
+ ['m','m','Ta',2,'music','',["مَاذَا","مَا"],"",{p:"___ تَسْمَعِينَ الآن؟",tr:"What are you listening to now?|Was hörst du gerade?",bad:{1:'what'}}],
+ ['k','s','Tt',2,'neighbors',"Say: The neighbor (a man) is not at home.|Sage: Der Nachbar ist nicht zu Hause.","الجَارُ / … / فِي البَيْت","الجَارُ لَيْسَ فِي البَيْت.","","The neighbor is not at home.|Der Nachbar ist nicht zu Hause.",{alt:"لَيْسَ الجَارُ فِي البَيْت.",bad:[["لا في",'laa'],["ليست",'fem']]}],
+ ['k','q l','Tt',3,'neighbors',"Ask your neighbor: Why are you not working today?|Frag deinen Nachbarn: Warum arbeitest du heute nicht?","لِمَاذَا / لَا / تَعْمَلُ / اليَوْم","لِمَاذَا لَا تَعْمَلُ اليَوْم؟","","Why are you not working today?|Warum arbeitest du heute nicht?",{bad:[["ليس|لست",'lay'],["^هل|^متى",'qw']]}],
+ ['w','l','Tp',2,'neighbors',"A neighbor asks about your street. Write three things that are not so.|Eine Nachbarin fragt nach deiner Straße. Schreibe drei Dinge, die nicht so sind.","الشَّارِعُ لَيْسَ طَوِيلًا. لَا أَعْرِفُ كُلَّ الجِيرَان. السُّوقُ لَيْسَتْ بَعِيدَة.",{re:B+"و?(لا (ا|ن|ت|ي)\\p{L}+|ليست?|لست|لسنا)"+E,words:['لَيْسَ','لَيْسَتْ','لَا أَعْرِفُ','بَعِيد']}]
  ]});
 })();
